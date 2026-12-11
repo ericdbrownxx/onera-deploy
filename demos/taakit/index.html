@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Taakit Cosmetics · Natural skincare, honest beauty</title>
+  <meta name="description" content="Taakit Cosmetics: premium botanical skincare that combines performance, style and accessibility. Concept website by ONERA Studio.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#4F5E48">
+  <link rel="icon" href="img/logo-mark.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Italiana&family=Jost:wght@300;400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&family=Jost:wght@300;400;500;600&display=swap"></noscript>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="demo-bar">Concept website designed &amp; built by <a href="https://onerastudio.com/#work">ONERA Studio</a> · <span>products and prices are examples</span></div>
+
+<header class="hdr" id="hdr">
+  <div class="wrap hdr-in">
+    <a href="#top" class="brand" aria-label="Taakit Cosmetics, home">
+      <span class="lg lg-mark"></span><span class="lg lg-type"></span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="#shop">Shop</a><a href="#ritual">Ritual</a><a href="#ingredients">Ingredients</a><a href="#story">Our story</a>
+    </nav>
+    <div class="hdr-act">
+      <button class="icon-btn" id="cartOpen" aria-label="Open bag">
+        <svg viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+        <span class="count" id="cartCount">0</span>
+      </button>
+      <button class="icon-btn burger" id="burger" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Botanical skincare · Cruelty free</p>
+        <h1>Timeless beauty,<br><em>pure you.</em></h1>
+        <p class="lead">High-performance cosmetics made from plant-powered formulas, for every skin tone and every story. Feel confident, beautiful and authentically yourself, every day.</p>
+        <div class="row">
+          <a href="#shop" class="btn btn-dark">Shop the collection</a>
+          <a href="#ritual" class="btn btn-line">Find your ritual</a>
+        </div>
+        <ul class="trust">
+          <li><b>4.9</b> ★ from 2,300+ reviews</li>
+          <li>Free delivery over £40</li>
+        </ul>
+      </div>
+      <div class="hero-media">
+        <img src="img/hero.webp" alt="Taakit skincare range: cleanser, serum and cream on a stone pedestal" fetchpriority="high">
+        <div class="hero-card">
+          <img src="img/p-serum.webp" alt="">
+          <div><small>Bestseller</small><b>Botanical Glow Serum</b><span>£34</span></div>
+          <button class="mini-add" data-add="serum" aria-label="Add Botanical Glow Serum to bag">+</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true"><div>
+    <span>Vegan formulas</span><span>Dermatologist tested</span><span>Recyclable packaging</span><span>Cruelty free</span><span>Made for all skin tones</span>
+    <span>Vegan formulas</span><span>Dermatologist tested</span><span>Recyclable packaging</span><span>Cruelty free</span><span>Made for all skin tones</span>
+  </div></div>
+
+  <section class="sec" id="shop">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="eyebrow">The collection</p><h2>Skincare that works,<br>gently.</h2></div>
+        <div class="tabs" role="group" aria-label="Filter products" id="tabs">
+          <button class="on" data-f="all">All</button><button data-f="cleanse">Cleanse</button><button data-f="treat">Treat</button><button data-f="moisturise">Moisturise</button><button data-f="sets">Sets</button>
+        </div>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section class="sec ritual" id="ritual">
+    <div class="wrap">
+      <p class="eyebrow">Your daily ritual</p>
+      <h2>Three steps. Five minutes.<br>Skin that glows.</h2>
+      <div class="steps">
+        <article><span>01</span><img src="img/p-cleanser.webp" alt="" loading="lazy"><h3>Cleanse</h3><p>A soft, foaming wash that lifts away the day without stripping your skin barrier.</p></article>
+        <article><span>02</span><img src="img/p-serum.webp" alt="" loading="lazy"><h3>Treat</h3><p>Three drops of botanical serum to brighten, even and nourish, morning and night.</p></article>
+        <article><span>03</span><img src="img/p-cream.webp" alt="" loading="lazy"><h3>Moisturise</h3><p>A rich-yet-light cream that seals in hydration for a dewy, healthy finish.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="ingredients">
+    <div class="wrap split">
+      <div class="split-media"><img src="img/p-set.webp" alt="Taakit bottle and jar on a stone plinth" loading="lazy"></div>
+      <div>
+        <p class="eyebrow">What goes in</p>
+        <h2>Nature-led.<br>Science-backed.</h2>
+        <p class="lead">Every formula is built around a short list of hard-working botanicals, then tested for safety and performance on diverse skin types.</p>
+        <ul class="icons">
+          <li><svg viewBox="0 0 24 24"><path d="M5 19c0-8 6-14 14-14 0 8-6 14-14 14Z"/><path d="M5 19 14 10"/></svg><b>Natural</b><span>Plant oils &amp; extracts</span></li>
+          <li><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/></svg><b>Science</b><span>Clinically proven actives</span></li>
+          <li><svg viewBox="0 0 24 24"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11Z"/></svg><b>Hydration</b><span>Hyaluronic &amp; aloe</span></li>
+          <li><svg viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a5 5 0 0 1 8-4 5 5 0 0 1 8 4c0 6-8 11-8 11Z"/></svg><b>Clean</b><span>No parabens, no sulfates</span></li>
+          <li><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 4 8 8 9 4-1 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg><b>Safe</b><span>Dermatologist tested</span></li>
+          <li><svg viewBox="0 0 24 24"><path d="M7 7h10l-1.5 3M7 7l3 5H4l3-5Zm10 0-3 5h6l-3-5ZM9 17h6"/></svg><b>Sustainable</b><span>Recyclable packaging</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="banner">
+    <img src="img/gift-box.webp" alt="" loading="lazy">
+    <div class="banner-copy">
+      <p class="eyebrow">Gifting</p>
+      <h2>The Ritual Gift Box</h2>
+      <p>Cleanser, serum and cream, wrapped in our signature box. Free gift note included.</p>
+      <button class="btn btn-light" data-add="gift">Add to bag · £65</button>
+    </div>
+  </section>
+
+  <section class="sec" id="story">
+    <div class="wrap">
+      <p class="eyebrow">Loved by our community</p>
+      <div class="quotes">
+        <blockquote><p>“The serum changed my morning routine. My skin finally looks even and calm.”</p><cite>Salma R. · Verified buyer</cite></blockquote>
+        <blockquote><p>“Gentle, smells lovely, and the packaging is so beautiful on my shelf.”</p><cite>Hannah L. · Verified buyer</cite></blockquote>
+        <blockquote><p>“Finally a brand that actually makes products for darker skin tones too.”</p><cite>Amira K. · Verified buyer</cite></blockquote>
+      </div>
+      <div class="values">
+        <div><h3>Confidence</h3><p>Beauty that enhances your natural confidence and identity.</p></div>
+        <div><h3>Authenticity</h3><p>Honest, inclusive products and messaging that feel relatable.</p></div>
+        <div><h3>Quality</h3><p>Attention to detail, safety and consistency in every jar.</p></div>
+        <div><h3>Inclusivity</h3><p>Designed for diverse skin tones, styles and personalities.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="news">
+    <div class="wrap news-in">
+      <div><h2>Join the Taakit circle</h2><p>10% off your first order, plus early access to new launches.</p></div>
+      <form class="news-form" id="newsForm"><input type="email" required placeholder="Your email address" aria-label="Email address"><button class="btn btn-light">Subscribe</button></form>
+    </div>
+  </section>
+</main>
+
+<footer class="ftr">
+  <div class="wrap ftr-in">
+    <div><span class="lg lg-full"></span><p>Premium beauty that combines performance, style and accessibility.</p></div>
+    <div><h3>Shop</h3><a href="#shop">Cleanse</a><a href="#shop">Treat</a><a href="#shop">Moisturise</a><a href="#shop">Gift sets</a></div>
+    <div><h3>Help</h3><a href="#top">Delivery &amp; returns</a><a href="#top">Contact us</a><a href="#top">FAQ</a></div>
+    <div><h3>Follow</h3><a href="#top">Instagram</a><a href="#top">TikTok</a><a href="#top">Pinterest</a></div>
+  </div>
+  <div class="wrap ftr-bot"><span>© 2026 Taakit Cosmetics</span><span>Website by <a href="https://onerastudio.com/">ONERA Studio</a></span></div>
+</footer>
+
+<aside class="drawer" id="drawer" aria-hidden="true" inert aria-label="Your bag">
+  <div class="drawer-head"><h3>Your bag</h3><button class="icon-btn" id="cartClose" aria-label="Close bag"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="ship" id="ship"></div>
+  <ul class="lines" id="lines"></ul>
+  <div class="drawer-foot">
+    <div class="sub"><span>Subtotal</span><b id="subtotal">£0</b></div>
+    <button class="btn btn-dark wide" id="checkout">Checkout</button>
+    <p class="note">Secure payment · Free returns within 30 days</p>
+  </div>
+</aside>
+<div class="scrim" id="scrim"></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
