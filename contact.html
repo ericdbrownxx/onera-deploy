@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact & showroom · ArtGaming.ma</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#09090b">
+  <link rel="icon" href="img/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/pages.css">
+</head>
+<body data-page="contact">
+<main class="wrap">
+  <nav class="crumbs"><a href="index.html">Accueil</a><span>Contact</span></nav>
+  <header class="c-hero">
+    <span class="kicker">Contact & showroom</span>
+    <h1>Parlons de votre setup</h1>
+    <p>Un conseil sur une configuration, une question sur une commande ou une disponibilité ? Notre équipe à Fès vous répond par téléphone, WhatsApp ou directement au showroom.</p>
+  </header>
+
+  <section class="c-cards" id="cards"></section>
+
+  <section class="c-grid">
+    <form class="c-form" id="cForm" novalidate>
+      <h2>Écrivez-nous</h2>
+      <p class="muted" style="margin-top:-6px">Réponse sous 24h ouvrées. Pour une réponse immédiate, passez par WhatsApp.</p>
+      <div class="ck-grid">
+        <label class="field">Nom<input name="name" autocomplete="name" placeholder="Votre nom"><span class="err">Indiquez votre nom</span></label>
+        <label class="field">Téléphone<input name="phone" type="tel" autocomplete="tel" placeholder="06 XX XX XX XX"><span class="err">Numéro marocain invalide</span></label>
+      </div>
+      <label class="field">Sujet<select name="topic"><option>Conseil / configuration PC</option><option>Disponibilité d'un produit</option><option>Suivi de commande</option><option>Garantie & SAV</option><option>Devis entreprise / gaming café</option><option>Autre</option></select></label>
+      <label class="field">Message<textarea name="msg" placeholder="Ex. Je cherche un PC pour jouer en 1440p avec un budget de 15 000 MAD…"></textarea><span class="err">Écrivez quelques mots</span></label>
+      <div class="row"><button class="btn btn-red" type="submit">Envoyer le message</button><a class="btn btn-wa" id="waBtn" target="_blank" rel="noopener">Plutôt sur WhatsApp</a></div>
+    </form>
+    <iframe class="map" title="ArtGaming Fès sur la carte" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=ArtGaming+23+Avenue+Mahmoud+Al+Aqqad+F%C3%A8s&output=embed" style="width:100%;border:0"></iframe>
+  </section>
+
+  <section class="sec" id="faq">
+    <div class="faq-wrap">
+      <div class="sec-h" style="display:block"><span class="kicker">FAQ</span><h2>Questions fréquentes</h2><p style="margin-top:12px">Livraison, paiement, garantie : tout ce qu'il faut savoir avant de commander.</p>
+        <a class="btn btn-ghost" style="margin-top:22px" id="faqWa" target="_blank" rel="noopener">Une autre question ?</a></div>
+      <div class="faq">
+        <details open><summary>Livrez-vous partout au Maroc ?</summary><p>Oui. À Fès, nous livrons en général sous 24h. Pour les autres villes, comptez 48 à 72h via notre transporteur partenaire. La livraison est gratuite dès 1 000 MAD d'achat.</p></details>
+        <details><summary>Comment fonctionne le paiement à la livraison ?</summary><p>Vous ne payez rien en ligne. Le livreur vous remet votre colis, vous vérifiez son état, puis vous réglez en espèces. Pour les grosses commandes, nous vous appelons d'abord pour confirmer.</p></details>
+        <details><summary>Vos produits sont-ils originaux et garantis ?</summary><p>Tous nos produits sont 100% originaux et neufs, achetés auprès de distributeurs officiels. Ils bénéficient de la garantie constructeur ; en cas de panne, apportez ou envoyez le produit, on s'occupe du suivi.</p></details>
+        <details><summary>Puis-je retourner un produit ?</summary><p>Vous disposez de 14 jours après réception pour nous retourner un produit dans son emballage d'origine, non utilisé. Les frais de retour sont à votre charge, sauf si le produit est défectueux.</p></details>
+        <details><summary>Montez-vous les PC sur mesure ?</summary><p>Oui. Composez votre machine avec notre <a class="red" href="configurateur.html">configurateur PC</a> : on vérifie la compatibilité, on assemble, on installe Windows et les pilotes, puis on teste le PC en charge avant de vous le livrer.</p></details>
+        <details><summary>Puis-je voir les produits avant d'acheter ?</summary><p>Bien sûr : passez au showroom à Fès (Al Akkad, 23 Ave Mahmoud Al Aqqad). Vous pouvez tester les périphériques et repartir avec votre commande.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0">
+    <div class="sec-h"><div><span class="kicker">À propos</span><h2>ArtGaming, le gaming à Fès</h2></div><p>Une équipe de passionnés qui conseille, monte et livre du matériel gaming partout au Maroc.</p></div>
+    <div class="about">
+      <div><b>Conseil honnête</b><p>On vous recommande la configuration adaptée à vos jeux et à votre budget, pas la plus chère.</p></div>
+      <div><b>Montage & tests</b><p>Chaque PC Gamer est assemblé avec soin, câblé proprement et testé en charge avant de partir.</p></div>
+      <div><b>Un vrai showroom</b><p>Un magasin physique à Fès : vous savez à qui vous parlez, avant comme après l'achat.</p></div>
+    </div>
+  </section>
+</main>
+
+<script src="data/products.js"></script>
+<script src="assets/site.js"></script>
+<script>
+(() => {
+  const { ic, wa, WA_SVG, $, toast } = AGX;
+  $('#cards').innerHTML = [
+    [`<span class="wa-i">${WA_SVG}</span>`, 'WhatsApp', '06 67 96 95 25 · réponse rapide', wa('Bonjour ArtGaming, ')],
+    [`<span data-i>${ic('phone')}</span>`, 'Téléphone', '06 67 96 95 25 · Fixe 05 35 60 73 40', 'tel:+212667969525'],
+    [`<span data-i>${ic('mail')}</span>`, 'E-mail', 'contact@artgaming.ma', 'mailto:contact@artgaming.ma'],
+    [`<span data-i>${ic('pin')}</span>`, 'Showroom Fès', 'Al Akkad, 23 Ave Mahmoud Al Aqqad, Fès 30050', 'https://www.google.com/maps/search/?api=1&query=ArtGaming+23+Avenue+Mahmoud+Al+Aqqad+F%C3%A8s'],
+  ].map(([i, b, s, h]) => `<a class="c-card" href="${h}" ${h.startsWith('http') ? 'target="_blank" rel="noopener"' : ''}>${i}<b>${b}</b><span>${s}</span></a>`).join('');
+  $('#faqWa').href = wa('Bonjour ArtGaming, j\'ai une question : ');
+  const f = $('#cForm');
+  const waMsg = () => wa(`Bonjour ArtGaming,\nSujet : ${f.topic.value}\n${f.msg.value}${f.name.value ? '\n— ' + f.name.value : ''}`);
+  $('#waBtn').href = waMsg(); f.addEventListener('input', () => { $('#waBtn').href = waMsg(); });
+  f.addEventListener('submit', (e) => {
+    e.preventDefault(); let ok = true;
+    const bad = (n, c) => { f[n].closest('.field').classList.toggle('bad', c); if (c && ok) { f[n].focus(); ok = false; } };
+    bad('name', f.name.value.trim().length < 2);
+    bad('phone', !/^(\+?212|0)[5-7]\d{8}$/.test(f.phone.value.replace(/[\s.-]/g, '')));
+    bad('msg', f.msg.value.trim().length < 5);
+    if (!ok) return;
+    const first = AGX.esc(f.name.value.trim().split(' ')[0]);
+    f.innerHTML = `<div class="done" style="margin:20px auto"><div class="done-ic">${ic('check')}</div><h2>Message envoyé</h2><p class="muted" style="margin-top:8px">Merci ${first} ! On vous rappelle sous 24h ouvrées.</p><p class="muted" style="margin-top:14px;font-size:.8rem">Prototype : aucun message réel n'est transmis.</p></div>`;
+  });
+})();
+</script>
+</body>
+</html>

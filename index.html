@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ArtGaming.ma · PC Gamer, composants & consoles · Paiement à la livraison</title>
+  <meta name="description" content="PC Gamer montés à Fès, composants, périphériques et consoles 100% originaux. Livraison partout au Maroc, paiement à la livraison.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#09090b">
+  <link rel="icon" href="img/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/pages.css">
+</head>
+<body data-page="home">
+<main>
+  <section class="hero">
+    <img class="hero-bg" src="img/gen/hero.webp" alt="" fetchpriority="high">
+    <div class="wrap hero-in">
+      <div class="hero-copy">
+        <span class="kicker">ArtGaming · Fès · N°1 du gaming</span>
+        <h1>Jouez plus fort.<br><span>Payez à la livraison.</span></h1>
+        <p class="lead">PC Gamer montés et testés dans notre atelier de Fès, composants et périphériques 100% originaux. Livrés partout au Maroc, gratuitement dès 1 000 MAD.</p>
+        <div class="hero-cta">
+          <a href="configurateur.html" class="btn btn-red">Configurer mon PC <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="boutique.html?cat=pc-gamer" class="btn btn-ghost">Voir les PC Gamer</a>
+        </div>
+        <dl class="hero-stats">
+          <div><dt id="statCount">360+</dt><dd>produits en catalogue</dd></div>
+          <div><dt>24–72h</dt><dd>livraison au Maroc</dd></div>
+          <div><dt>14 jours</dt><dd>pour changer d'avis</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="trust">
+    <div class="wrap trust-in">
+      <div><span class="t-ic" data-i="truck"></span><b>Livraison partout au Maroc</b><small>24h à Fès · 48–72h ailleurs</small></div>
+      <div><span class="t-ic" data-i="cash"></span><b>Paiement à la livraison</b><small>Vous payez à la réception</small></div>
+      <div><span class="t-ic" data-i="shield"></span><b>100% originaux & garantis</b><small>Garantie constructeur</small></div>
+      <div><span class="t-ic" data-i="store"></span><b>Showroom à Fès</b><small>Retrait en magasin possible</small></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-h" data-reveal><div><span class="kicker">Catégories</span><h2>Tout pour votre setup</h2></div><a class="more" href="boutique.html">Toute la boutique <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      <div class="cats">
+        <a class="cat big" href="boutique.html?cat=pc-gamer" data-reveal><img src="img/gen/cat-pc.webp" alt="" loading="lazy"><div><small data-count="pc-gamer"></small><h3>PC Gamer</h3><span>Montés & testés à Fès</span></div></a>
+        <a class="cat" href="boutique.html?cat=composants" data-reveal><img src="img/gen/cat-comp.webp" alt="" loading="lazy"><div><small data-count="composants"></small><h3>Composants PC</h3></div></a>
+        <a class="cat" href="boutique.html?cat=peripheriques" data-reveal><img src="img/gen/cat-peri.webp" alt="" loading="lazy"><div><small data-count="peripheriques"></small><h3>Périphériques</h3></div></a>
+        <a class="cat" href="boutique.html?cat=consoles" data-reveal><img src="img/gen/cat-console.webp" alt="" loading="lazy"><div><small data-count="consoles"></small><h3>Consoles & Gaming</h3></div></a>
+      </div>
+      <div class="subcats" id="subcats" data-reveal></div>
+    </div>
+  </section>
+
+  <section class="sec deals">
+    <div class="wrap">
+      <div class="sec-h" data-reveal>
+        <div><span class="kicker">Offres spéciales</span><h2>Les meilleures promos du moment</h2></div>
+        <div class="deal-r"><div class="countdown" id="countdown" aria-label="Fin des offres"></div><div class="rail-nav" data-rail="#dealRail"><button data-dir="-1" aria-label="Précédent"><svg class="i" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button data-dir="1" aria-label="Suivant"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div>
+      </div>
+      <div class="rail" id="dealRail"></div>
+    </div>
+  </section>
+
+  <section class="sec builder-cta">
+    <div class="wrap">
+      <div class="bcta" data-reveal>
+        <div class="bcta-img"><img src="img/gen/builder.webp" alt="Composants PC : carte mère, carte graphique, RAM, alimentation" loading="lazy"></div>
+        <div class="bcta-copy">
+          <span class="kicker">Configurateur PC</span>
+          <h2>Composez votre PC.<br>On vérifie tout.</h2>
+          <p>Choisissez chaque pièce parmi notre stock réel. Compatibilité socket, mémoire et alimentation vérifiée en direct, prix total instantané. On le monte, on le teste, on vous le livre.</p>
+          <ul class="ticks"><li>Compatibilité vérifiée automatiquement</li><li>Configurations prêtes : 1080p, 1440p, 4K</li><li>Montage et tests dans notre atelier</li></ul>
+          <a class="btn btn-red" href="configurateur.html">Lancer le configurateur</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-h" data-reveal><div><span class="kicker">PC Gamer ArtGaming</span><h2>Prêts à jouer, dès la livraison</h2></div><a class="more" href="boutique.html?cat=pc-gamer">Tous les PC Gamer <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      <div class="grid-p" id="pcGrid"></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-h" data-reveal><div><span class="kicker">Les plus demandés</span><h2>Nos best-sellers</h2></div></div>
+      <div class="tabs" id="tabs" role="tablist" data-reveal></div>
+      <div class="grid-p" id="tabGrid"></div>
+    </div>
+  </section>
+
+  <section class="sec service">
+    <div class="wrap svc">
+      <div class="svc-img" data-reveal><img src="img/gen/assembly.webp" alt="Montage d'un PC gamer dans l'atelier" loading="lazy"><div class="svc-badge"><b>100%</b><span>testé avant<br>livraison</span></div></div>
+      <div data-reveal>
+        <span class="kicker">Montage sur mesure</span>
+        <h2 class="h2">Votre PC, monté par des passionnés</h2>
+        <p class="muted" style="margin:16px 0 28px;max-width:34rem">Pas envie de monter vous-même ? Notre atelier de Fès assemble, câble proprement, installe Windows et les pilotes, puis teste chaque PC en charge avant de vous le livrer.</p>
+        <ol class="steps">
+          <li><b>Choisissez</b><span>Un PC Gamer prêt ou votre propre configuration.</span></li>
+          <li><b>On monte & on teste</b><span>Assemblage, cable management, stress tests.</span></li>
+          <li><b>Livré prêt à jouer</b><span>Partout au Maroc, payé à la réception.</span></li>
+        </ol>
+        <div class="row" style="margin-top:28px"><a class="btn btn-red" href="configurateur.html">Configurer mon PC</a><a class="btn btn-wa" id="waBuild" target="_blank" rel="noopener">Demander un devis</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="brands" aria-label="Nos marques"><div class="brands-track" id="brands"></div></section>
+
+  <section class="sec">
+    <div class="wrap visit" data-reveal>
+      <div class="visit-copy">
+        <span class="kicker">Showroom</span>
+        <h2 class="h2">Venez tester avant d'acheter</h2>
+        <p class="muted" style="margin:14px 0 24px">Retrouvez-nous à Fès pour voir les produits, discuter de votre configuration ou retirer votre commande.</p>
+        <div class="visit-l">
+          <div><span data-i="pin"></span><div><b>Adresse</b><span>Al Akkad, 23 Ave Mahmoud Al Aqqad, Fès 30050</span></div></div>
+          <div><span data-i="phone"></span><div><b>Téléphone</b><span><a href="tel:+212667969525">06 67 96 95 25</a> · Fixe <a href="tel:+212535607340">05 35 60 73 40</a></span></div></div>
+          <div><span data-i="mail"></span><div><b>Email</b><span><a href="mailto:contact@artgaming.ma">contact@artgaming.ma</a></span></div></div>
+        </div>
+        <div class="row" style="margin-top:26px"><a class="btn btn-white" href="https://maps.google.com/?q=23+Ave+Mahmoud+Al+Aqqad+F%C3%A8s" target="_blank" rel="noopener">Itinéraire</a><a class="btn btn-ghost" href="contact.html">Contact & FAQ</a></div>
+      </div>
+      <iframe class="map" title="Carte ArtGaming Fès" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=23%20Ave%20Mahmoud%20Al%20Aqqad%2C%20F%C3%A8s&z=15&output=embed"></iframe>
+    </div>
+  </section>
+</main>
+
+<script src="data/products.js"></script>
+<script src="assets/site.js"></script>
+<script>
+(() => {
+  const { P, card, inNode, count, off, url, img, money, esc, ic, wa, $, $$, reveal, railNav, nodes, NAV } = AGX;
+  $$('[data-i]').forEach((el) => { el.innerHTML = ic(el.dataset.i); });
+  $$('[data-count]').forEach((el) => { el.textContent = `${count(el.dataset.count)} produits`; });
+  $('#statCount').textContent = `${P.length}+`;
+
+  // hero featured product: best-discounted PC Gamer in stock
+  const pcs = P.filter((p) => inNode(p, 'pc-gamer') && p.s).sort((a, b) => off(b) - off(a) || b.p - a.p);
+  const f = pcs[0];
+
+  // sub-category chips
+  $('#subcats').innerHTML = NAV.flatMap((n) => n.children).map((c) => `<a class="chip" href="boutique.html?cat=${c.slug}">${c.name} <span>${count(c.slug)}</span></a>`).join('');
+
+  // deals rail + countdown to Sunday midnight
+  $('#dealRail').innerHTML = P.filter((p) => p.s && p.img.length && off(p) >= 3).sort((a, b) => off(b) - off(a)).slice(0, 14).map(card).join('');
+  const end = new Date(); end.setDate(end.getDate() + ((7 - end.getDay()) % 7)); end.setHours(23, 59, 59, 0);
+  const tick = () => { const s = Math.max(0, (end - Date.now()) / 1000), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), sec = Math.floor(s % 60);
+    $('#countdown').innerHTML = `<span class="muted">Fin dans</span>${[[d, 'j'], [h, 'h'], [m, 'm'], [sec, 's']].map(([v, u]) => `<b>${String(v).padStart(2, '0')}<i>${u}</i></b>`).join('')}`; };
+  tick(); setInterval(tick, 1000);
+
+  // PC gamer grid
+  $('#pcGrid').innerHTML = P.filter((p) => inNode(p, 'pc-gamer')).sort((a, b) => (b.img.length > 0) - (a.img.length > 0) || b.s - a.s || b.p - a.p).slice(0, 8).map(card).join('');
+
+  // best-sellers tabs
+  const TABS = [['cartes-graphiques', 'Cartes graphiques'], ['processeurs', 'Processeurs'], ['ecrans', 'Écrans'], ['casques', 'Casques'], ['consoles', 'Consoles'], ['pc-portables', 'PC Portables']];
+  const tabs = $('#tabs');
+  tabs.innerHTML = TABS.map(([s, n], i) => `<button class="chip ${i ? '' : 'on'}" role="tab" data-t="${s}">${n}</button>`).join('');
+  const show = (s) => { $('#tabGrid').innerHTML = P.filter((p) => inNode(p, s)).sort((a, b) => (b.img.length > 0) - (a.img.length > 0) || b.s - a.s || off(b) - off(a) || b.p - a.p).slice(0, 8).map(card).join(''); };
+  tabs.addEventListener('click', (e) => { const b = e.target.closest('[data-t]'); if (!b) return; $$('.chip', tabs).forEach((x) => x.classList.toggle('on', x === b)); show(b.dataset.t); });
+  show(TABS[0][0]);
+
+  // brands marquee
+  const bc = {}; P.forEach((p) => p.b && (bc[p.b] = (bc[p.b] || 0) + 1));
+  const top = Object.entries(bc).sort((a, b) => b[1] - a[1]).slice(0, 18).map(([b]) => `<a href="boutique.html?b=${encodeURIComponent(b)}">${esc(b)}</a>`).join('');
+  $('#brands').innerHTML = top + top;
+
+  $('#waBuild').href = wa('Bonjour ArtGaming, je souhaite un devis pour un PC Gamer monté sur mesure. Mon budget : ');
+  railNav(); reveal();
+})();
+</script>
+</body>
+</html>

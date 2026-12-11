@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Configurateur PC Gamer · ArtGaming.ma</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#09090b">
+  <link rel="icon" href="img/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/pages.css">
+</head>
+<body data-page="builder">
+<main>
+  <section class="bld-hero">
+    <img src="img/gen/builder.webp" alt="">
+    <div class="wrap">
+      <span class="kicker">Configurateur PC</span>
+      <h1>Composez votre PC Gamer</h1>
+      <p>Choisissez chaque pièce parmi notre stock réel à Fès. On vérifie la compatibilité en direct : socket, mémoire, puissance d'alimentation. Partez d'une configuration prête ou de zéro.</p>
+      <div class="presets" id="presets">
+        <button class="preset" data-tier="0"><b>Esport 1080p</b><span>Valorant, CS2, Fortnite</span></button>
+        <button class="preset" data-tier="1"><b>Performance 1440p</b><span>AAA en ultra, streaming</span></button>
+        <button class="preset" data-tier="2"><b>Ultime 4K</b><span>Le meilleur, sans compromis</span></button>
+        <button class="preset" data-tier="-1"><b>Repartir de zéro</b><span>Vider la configuration</span></button>
+      </div>
+    </div>
+  </section>
+  <div class="wrap bld">
+    <section class="slots" id="slots" aria-label="Composants"></section>
+    <aside class="summary" id="summary" aria-label="Récapitulatif"></aside>
+  </div>
+  <div class="buybar" id="bb"><div><small class="muted" id="bbN"></small><div class="price" id="bbT"></div></div><a class="btn btn-red" href="#summary">Voir ma config</a></div>
+</main>
+
+<script src="data/products.js"></script>
+<script src="assets/compat.js"></script>
+<script src="assets/site.js"></script>
+<script>
+(() => {
+  const { P, byId, inNode, img, money, esc, ic, wa, $, $$, addToCart, toast, store } = AGX;
+  const C = COMPAT;
+  const SLOTS = [
+    { k: 'cpu', label: 'Processeur', node: 'processeurs', icon: 'cpu', req: true },
+    { k: 'mb', label: 'Carte mère', node: 'cartes-meres', icon: 'grid', req: true },
+    { k: 'ram', label: 'Mémoire RAM', node: 'memoire', icon: 'bolt', req: true, f: (p) => C.isDesktopRam(p.n) },
+    { k: 'gpu', label: 'Carte graphique', node: 'cartes-graphiques', icon: 'grid', req: true },
+    { k: 'ssd', label: 'Stockage', node: 'stockage', icon: 'box', req: true },
+    { k: 'psu', label: 'Alimentation', node: 'alimentations', icon: 'bolt', req: true },
+    { k: 'case', label: 'Boîtier', node: 'boitiers', icon: 'box', req: true },
+    { k: 'cool', label: 'Refroidissement CPU', node: 'refroidissement', icon: 'shield', req: false, f: (p) => C.isCooler(p.n) },
+  ];
+  const pool = Object.fromEntries(SLOTS.map((s) => [s.k, P.filter((p) => p.s && inNode(p, s.node) && (!s.f || s.f(p))).sort((a, b) => a.p - b.p)]));
+  let sumVis = true; const bb = () => $('#bb').classList.toggle('on', !sumVis && Object.keys(sel).length > 0);
+  let sel = {}; let open = 'cpu'; let onlyOk = true; let assemble = true; const q = {};
+
+  // restore from link (?c=id,id) or last session
+  const fromUrl = new URLSearchParams(location.search).get('c');
+  (fromUrl ? fromUrl.split(',').map(Number) : store.get('build', [])).forEach((id) => {
+    const p = byId.get(id); const s = p && SLOTS.find((s) => pool[s.k].includes(p)); if (s) sel[s.k] = p;
+  });
+
+  /* ---- facts about the current build ---- */
+  const facts = () => {
+    const cpu = sel.cpu, mb = sel.mb;
+    const socket = cpu ? C.socketCpu(cpu.n) : mb ? C.socketMb(mb.n) : '';
+    const memType = mb ? C.mbDdr(mb.n, C.socketMb(mb.n)) : cpu ? (C.socketCpu(cpu.n) === 'AM5' ? 5 : C.socketCpu(cpu.n) === 'AM4' ? 4 : 0) : 0;
+    const watts = 75 + (cpu ? C.cpuW(cpu.n) : 0) + (sel.gpu ? C.gpuW(sel.gpu.n) : 0);
+    const need = Math.ceil(watts * 1.4 / 50) * 50;
+    return { socket, memType, watts, need };
+  };
+  // why an option would NOT fit (empty string = fits)
+  function clash(k, p) {
+    const f = facts();
+    if (k === 'cpu' && sel.mb && C.socketMb(sel.mb.n) && C.socketCpu(p.n) !== C.socketMb(sel.mb.n)) return `Socket ${C.socketCpu(p.n)} ≠ carte mère ${C.socketMb(sel.mb.n)}`;
+    if (k === 'mb') {
+      if (sel.cpu && C.socketMb(p.n) !== C.socketCpu(sel.cpu.n)) return `Socket ${C.socketMb(p.n) || '?'} ≠ processeur ${C.socketCpu(sel.cpu.n)}`;
+      if (sel.ram && C.mbDdr(p.n, C.socketMb(p.n)) && C.mbDdr(p.n, C.socketMb(p.n)) !== C.ddr(sel.ram.n)) return `DDR${C.mbDdr(p.n, C.socketMb(p.n))} ≠ RAM DDR${C.ddr(sel.ram.n)}`;
+    }
+    if (k === 'ram' && f.memType && C.ddr(p.n) !== f.memType) return `DDR${C.ddr(p.n)} ≠ DDR${f.memType} requis`;
+    if (k === 'psu' && (sel.cpu || sel.gpu) && C.psuW(p.n) && C.psuW(p.n) < f.need * .85) return `${C.psuW(p.n)} W < ${f.need} W conseillés`;
+    return '';
+  }
+  const tags = (k, p) => {
+    const t = [];
+    if (k === 'cpu') { t.push(C.socketCpu(p.n)); if (C.igpu(p.n)) t.push('iGPU'); if (C.cooler(p.n)) t.push('Ventirad inclus'); }
+    if (k === 'mb') { t.push(C.socketMb(p.n) || '?'); const d = C.mbDdr(p.n, C.socketMb(p.n)); if (d) t.push('DDR' + d); }
+    if (k === 'ram') t.push('DDR' + C.ddr(p.n));
+    if (k === 'gpu') t.push(`~${C.gpuW(p.n)} W`);
+    if (k === 'psu' && C.psuW(p.n)) t.push(`${C.psuW(p.n)} W`);
+    return t.filter(Boolean);
+  };
+
+  /* ---- render ---- */
+  function render() {
+    store.set('build', Object.values(sel).map((p) => p.id));
+    $('#slots').innerHTML = SLOTS.map((s, i) => {
+      const p = sel[s.k], isOpen = open === s.k;
+      let list = '';
+      if (isOpen) {
+        const term = AGX.norm(q[s.k] || '');
+        const opts = pool[s.k].filter((o) => !term || AGX.norm(o.n).includes(term)).map((o) => [o, clash(s.k, o)]).filter(([, c]) => !onlyOk || !c);
+        list = `<div class="picker"><div class="pk-tools"><input data-search="${s.k}" placeholder="Rechercher un ${s.label.toLowerCase()}…" value="${esc(q[s.k] || '')}"><label class="f-check"><input type="checkbox" id="onlyOk" ${onlyOk ? 'checked' : ''}>Compatibles uniquement</label></div>
+          <div class="opts">${opts.length ? opts.map(([o, c]) => `<div class="opt ${p === o ? 'sel' : ''} ${c ? 'bad' : ''}"><img src="${img(o)}" alt="" loading="lazy"><div><a class="nm" href="${AGX.url(o)}" target="_blank" rel="noopener">${esc(o.n)}</a><div class="tags">${tags(s.k, o).map((t) => `<i>${t}</i>`).join('')}${c ? `<i class="ko">${c}</i>` : p === o ? '<i class="ok">Sélectionné</i>' : ''}</div></div><span class="price">${money(o.p)}</span>
+            <button class="btn ${p === o ? 'btn-ghost' : 'btn-red'}" data-pick="${s.k}:${o.id}" ${c ? 'disabled' : ''}>${p === o ? 'Retirer' : 'Choisir'}</button></div>`).join('')
+            : '<p class="muted" style="padding:20px;text-align:center">Aucun produit compatible en stock pour le moment. <a class="red" href="' + wa('Bonjour, je cherche un(e) ' + s.label + ' compatible avec ma configuration.') + '" target="_blank" rel="noopener">Demandez-nous sur WhatsApp</a>.</p>'}</div></div>`;
+      }
+      return `<div class="slot ${isOpen ? 'open' : ''} ${p ? 'done' : ''}">
+        <button class="slot-h" data-open="${s.k}"><span class="slot-ic">${p ? `<img src="${img(p)}" alt="">` : ic(s.icon)}</span>
+          <span class="slot-l"><small>${String(i + 1).padStart(2, '0')} · ${s.label}${s.req ? '' : ' <em>(optionnel)</em>'}</small><b class="${p ? '' : 'ph'}">${p ? esc(p.n) : `Choisir ${s.label.toLowerCase()}`}</b></span>
+          <span class="slot-r">${p ? `<span class="price">${money(p.p)}</span>` : `<span>${pool[s.k].length} en stock</span>`}</span></button>${list}</div>`;
+    }).join('');
+    summary();
+  }
+  function summary() {
+    const f = facts(), items = Object.values(sel), total = items.reduce((t, p) => t + p.p, 0);
+    const psuW = sel.psu ? C.psuW(sel.psu.n) : 0;
+    const done = SLOTS.filter((s) => s.req && sel[s.k]).length, reqN = SLOTS.filter((s) => s.req).length;
+    const needGpu = sel.cpu && !C.igpu(sel.cpu.n);
+    const chk = [];
+    chk.push(sel.cpu && sel.mb ? (C.socketCpu(sel.cpu.n) === C.socketMb(sel.mb.n) ? ['ok', `Socket ${f.socket} : processeur et carte mère compatibles`] : ['ko', 'Socket incompatible entre processeur et carte mère']) : ['wait', 'Compatibilité socket (processeur + carte mère)']);
+    chk.push(sel.ram && f.memType ? (C.ddr(sel.ram.n) === f.memType ? ['ok', `Mémoire DDR${f.memType} compatible`] : ['ko', `La carte mère attend de la DDR${f.memType}`]) : ['wait', 'Type de mémoire (DDR4 / DDR5)']);
+    chk.push(sel.psu ? (psuW >= f.need ? ['ok', `Alimentation ${psuW} W ≥ ${f.need} W conseillés`] : psuW >= f.need * .85 ? ['warn', `Alimentation juste : ${psuW} W pour ${f.need} W conseillés`] : ['ko', `Alimentation insuffisante : ${f.need} W conseillés`]) : ['wait', `Alimentation : ${sel.cpu || sel.gpu ? f.need + ' W conseillés' : 'puissance à vérifier'}`]);
+    if (sel.cpu && !C.cooler(sel.cpu.n) && !sel.cool) chk.push(['warn', 'Ce processeur est vendu sans ventirad : ajoutez un refroidissement']);
+    if (needGpu && !sel.gpu) chk.push(['warn', 'Ce processeur n\'a pas de partie graphique : carte graphique indispensable']);
+    const okAll = done === reqN && !chk.some(([s]) => s === 'ko');
+    const pct = psuW ? Math.min(100, f.watts / psuW * 100) : Math.min(100, f.watts / 1000 * 100);
+    $('#summary').innerHTML = `<h3>Votre configuration</h3>
+      <div><div class="meter-l"><span>Progression</span><b>${done}/${reqN} pièces</b></div><div class="prog">${SLOTS.filter((s) => s.req).map((s) => `<i class="${sel[s.k] ? 'on' : ''}"></i>`).join('')}</div></div>
+      <div><div class="meter-l"><span>Consommation estimée</span><b>${f.watts} W${psuW ? ` / ${psuW} W` : ''}</b></div><div class="meter"><i style="--w:${pct}%"></i></div></div>
+      <ul class="checks">${chk.map(([s, t]) => `<li class="${s}">${ic(s === 'ok' ? 'check' : s === 'wait' ? 'clock' : 'alert')}<span>${t}</span></li>`).join('')}</ul>
+      <div class="sum-total"><div><small>Total (${items.length} pièce${items.length > 1 ? 's' : ''})</small></div><b>${money(total)}</b></div>
+      <label class="sum-opt f-check"><input type="checkbox" id="assemble" ${assemble ? 'checked' : ''}>Je souhaite le montage & les tests par ArtGaming</label>
+      <button class="btn btn-red block" id="toCart" ${items.length ? '' : 'disabled'}>${ic('cart')}Ajouter la configuration au panier</button>
+      <a class="btn btn-wa block" id="toWa" target="_blank" rel="noopener" ${items.length ? '' : 'style="pointer-events:none;opacity:.45"'}>Envoyer ma config sur WhatsApp</a>
+      <div class="row" style="justify-content:space-between"><button class="more" id="share">${ic('right')}Copier le lien de ma config</button>${okAll ? '<span class="stock">Configuration valide</span>' : ''}</div>`;
+    $('#bbN').textContent = `${done}/${reqN} pièces · ${okAll ? 'valide' : chk.some(([s]) => s === 'ko') ? 'incompatibilité' : 'en cours'}`; $('#bbT').textContent = money(total); bb();
+    $('#toWa').href = wa(`Bonjour ArtGaming, voici ma configuration PC :\n${SLOTS.filter((s) => sel[s.k]).map((s) => `• ${s.label} : ${sel[s.k].n} (${money(sel[s.k].p)})`).join('\n')}\nTotal : ${money(total)}${assemble ? '\nJe souhaite le montage et les tests.' : ''}\nLien : ${location.origin}${location.pathname}?c=${items.map((p) => p.id).join(',')}`);
+  }
+
+  /* ---- presets: pick by price tier among compatible, in-stock parts ---- */
+  function preset(t) {
+    sel = {}; if (t < 0) { open = 'cpu'; render(); return; }
+    const at = (arr, r) => arr[Math.min(arr.length - 1, Math.floor(arr.length * r))];
+    const R = [0.06, 0.5, 0.92][t];
+    const gpus = pool.gpu.filter((g) => /rtx|rx\s?\d/i.test(g.n) && !/pro\s*w|radeon pro/i.test(g.n));
+    sel.gpu = at(gpus, R);
+    const cpus = pool.cpu.filter((c) => pool.mb.some((m) => C.socketMb(m.n) === C.socketCpu(c.n)));
+    sel.cpu = at(cpus, R);
+    const mbs = pool.mb.filter((m) => !clash('mb', m)); sel.mb = at(mbs, Math.min(R, .6));
+    const rams = pool.ram.filter((r) => !clash('ram', r) && (t ? /32\s?G/i.test(r.n) : /16\s?G/i.test(r.n)));
+    sel.ram = at(rams.length ? rams : pool.ram.filter((r) => !clash('ram', r)), .4);
+    const ssds = pool.ssd.filter((s) => /nvme|m\.2/i.test(s.n) && (t === 2 ? /2\s?t/i.test(s.n) : /1\s?t/i.test(s.n)));
+    sel.ssd = at(ssds.length ? ssds : pool.ssd, .4);
+    const psus = pool.psu.filter((p) => C.psuW(p.n) >= facts().need); sel.psu = psus[0] || pool.psu[pool.psu.length - 1];
+    sel.case = at(pool.case, R);
+    if (!C.cooler(sel.cpu.n)) sel.cool = at(pool.cool, t === 2 ? .85 : .3);
+    Object.keys(sel).forEach((k) => !sel[k] && delete sel[k]);
+    open = ''; render(); toast(`<span>Configuration « ${['Esport 1080p', 'Performance 1440p', 'Ultime 4K'][t]} » chargée : ${money(Object.values(sel).reduce((a, p) => a + p.p, 0))}</span>`);
+  }
+
+  /* ---- events ---- */
+  document.addEventListener('click', (e) => {
+    const o = e.target.closest('[data-open]'); if (o) { open = open === o.dataset.open ? '' : o.dataset.open; render(); return; }
+    const pk = e.target.closest('[data-pick]');
+    if (pk) { const [k, id] = pk.dataset.pick.split(':'); const p = byId.get(+id);
+      if (sel[k] === p) delete sel[k]; else { sel[k] = p; const i = SLOTS.findIndex((s) => s.k === k); const next = SLOTS.slice(i + 1).find((s) => !sel[s.k]); open = next ? next.k : ''; }
+      render(); const el = $(`.slot.open`); if (el && innerWidth < 1060) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+    const pr = e.target.closest('[data-tier]'); if (pr) { $$('.preset').forEach((x) => x.classList.toggle('on', x === pr && +pr.dataset.tier >= 0)); preset(+pr.dataset.tier); return; }
+    if (e.target.closest('#toCart')) { Object.values(sel).forEach((p) => addToCart(p.id, 1, true)); toast(`<span>Configuration ajoutée au panier (${Object.keys(sel).length} pièces)</span><a href="panier.html">Commander</a>`); return; }
+    if (e.target.closest('#share')) { const u = `${location.origin}${location.pathname}?c=${Object.values(sel).map((p) => p.id).join(',')}`; navigator.clipboard?.writeText(u); toast('<span>Lien copié : partagez votre config</span>'); }
+  });
+  document.addEventListener('change', (e) => {
+    if (e.target.id === 'onlyOk') { onlyOk = e.target.checked; render(); }
+    if (e.target.id === 'assemble') { assemble = e.target.checked; summary(); }
+  });
+  document.addEventListener('input', (e) => {
+    const k = e.target.dataset.search; if (!k) return;
+    q[k] = e.target.value; const pos = e.target.selectionStart; render();
+    const inp = $(`[data-search="${k}"]`); inp.focus(); inp.setSelectionRange(pos, pos);
+  });
+  render();
+  new IntersectionObserver(([e]) => { sumVis = e.isIntersecting; bb(); }).observe($('#summary'));
+})();
+</script>
+</body>
+</html>

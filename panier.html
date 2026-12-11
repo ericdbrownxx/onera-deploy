@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panier & commande · ArtGaming.ma</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#09090b">
+  <link rel="icon" href="img/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/pages.css">
+</head>
+<body data-page="checkout">
+<main class="wrap" id="app"></main>
+
+<script src="data/products.js"></script>
+<script src="assets/site.js"></script>
+<script>
+(() => {
+  const { P, cartItems, cartTotal, cartCount, clearCart, money, esc, img, url, ic, wa, card, FREE_SHIP, SHIP_FEE, $, $$, store, onChange, railNav, reveal } = AGX;
+  const CITIES = ['Fès', 'Casablanca', 'Rabat', 'Marrakech', 'Tanger', 'Meknès', 'Agadir', 'Oujda', 'Kénitra', 'Tétouan', 'Salé', 'Témara', 'El Jadida', 'Nador', 'Béni Mellal', 'Taza', 'Ifrane', 'Sefrou', 'Khouribga', 'Safi', 'Autre ville'];
+  const form = store.get('ck', { name: '', phone: '', city: store.get('city', 'Fès'), addr: '', note: '', ship: 'home', pay: 'cod' });
+  const app = $('#app'); let finished = false;
+
+  const shipCost = (t) => (form.ship === 'pick' || t >= FREE_SHIP ? 0 : SHIP_FEE);
+  const eta = (mode = form.ship) => {
+    if (mode === 'pick') return 'Prêt en showroom sous 24h';
+    const d = new Date(); d.setDate(d.getDate() + (form.city === 'Fès' ? 1 : 3)); if (d.getDay() === 0) d.setDate(d.getDate() + 1);
+    return 'Livré ' + (form.city === 'Fès' ? 'demain, ' : 'vers le ') + d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+  };
+
+  function empty() {
+    const picks = P.filter((p) => p.s && p.img.length && AGX.off(p) >= 3).sort((a, b) => AGX.off(b) - AGX.off(a)).slice(0, 10);
+    app.innerHTML = `<div class="done" style="margin-bottom:40px"><div class="done-ic" style="background:var(--card-2);color:var(--muted)">${ic('cart')}</div>
+      <h1>Votre panier est vide</h1><p class="muted" style="margin-top:10px">Parcourez nos PC Gamer, composants et périphériques, ou composez votre PC sur mesure.</p>
+      <div class="row" style="justify-content:center;margin-top:24px"><a class="btn btn-red" href="boutique.html">Découvrir la boutique</a><a class="btn btn-ghost" href="configurateur.html">Configurateur PC</a></div></div>
+      <section class="sec" style="padding-top:20px"><div class="sec-h"><div><span class="kicker">Bons plans</span><h2>En promo cette semaine</h2></div></div><div class="rail" id="rail">${picks.map(card).join('')}</div></section>`;
+    railNav && railNav(); reveal && reveal(app);
+  }
+
+  function render() {
+    const items = cartItems(); if (!items.length) return empty();
+    const sub = cartTotal(), ship = shipCost(sub), total = sub + ship;
+    const radio = (name, val, title, desc, price) => `<label class="opt-card"><input type="radio" name="${name}" value="${val}" ${form[name] === val ? 'checked' : ''}><div><b>${title}</b><span>${desc}</span></div><em>${price}</em></label>`;
+    app.innerHTML = `<nav class="crumbs"><a href="index.html">Accueil</a><span>Panier & commande</span></nav>
+    <div class="ck"><form id="ck" novalidate>
+      <h1>Finaliser ma commande</h1>
+      <section class="ck-sec"><h3><i>1</i>Votre panier · ${cartCount()} article${cartCount() > 1 ? 's' : ''}</h3>
+        <div class="ship-bar ${sub >= FREE_SHIP ? 'ok' : ''}" style="margin:0 0 6px;padding:0 0 14px">${sub >= FREE_SHIP ? `${ic('check')} Livraison <b>gratuite</b> débloquée` : `Plus que <b>${money(FREE_SHIP - sub)}</b> pour la <b>livraison gratuite</b>`}<i style="--p:${Math.min(100, sub / FREE_SHIP * 100)}%"></i></div>
+        ${items.map(({ p, q }) => `<div class="line"><a href="${url(p)}"><img src="${img(p)}" alt=""></a><div><a class="nm" href="${url(p)}">${esc(p.n)}</a>
+          <div><span class="qty"><button type="button" data-q="${p.id}" data-d="-1" aria-label="Moins">${ic('minus')}</button><span>${q}</span><button type="button" data-q="${p.id}" data-d="1" aria-label="Plus">${ic('plus')}</button></span><button type="button" class="rm" data-rm="${p.id}">Retirer</button></div></div>
+          <span class="pr">${money(p.p * q)}</span></div>`).join('')}
+      </section>
+      <section class="ck-sec"><h3><i>2</i>Vos coordonnées</h3><div class="ck-grid">
+        <label class="field">Nom complet<input name="name" autocomplete="name" value="${esc(form.name)}" placeholder="Ex. Yassine El Amrani"><span class="err">Indiquez votre nom</span></label>
+        <label class="field">Téléphone<input name="phone" type="tel" autocomplete="tel" value="${esc(form.phone)}" placeholder="06 XX XX XX XX"><span class="err">Numéro marocain invalide (06, 07 ou +212)</span></label>
+        <label class="field">Ville<select name="city">${CITIES.map((c) => `<option ${c === form.city ? 'selected' : ''}>${c}</option>`).join('')}</select></label>
+        <label class="field">Adresse${form.ship === 'pick' ? ' (facultatif)' : ''}<input name="addr" autocomplete="street-address" value="${esc(form.addr)}" placeholder="Quartier, rue, n°"><span class="err">Indiquez votre adresse de livraison</span></label>
+        <label class="field full">Note pour la commande (facultatif)<textarea name="note" placeholder="Ex. appeler avant de livrer, montage du PC souhaité…">${esc(form.note)}</textarea></label>
+      </div></section>
+      <section class="ck-sec"><h3><i>3</i>Livraison</h3><div class="opt-cards">
+        ${radio('ship', 'home', 'Livraison à domicile', `${eta('home')} · ${form.city === 'Fès' ? 'par notre livreur' : 'par transporteur, partout au Maroc'}`, sub >= FREE_SHIP ? 'Gratuit' : money(SHIP_FEE))}
+        ${radio('ship', 'pick', 'Retrait au showroom (Fès)', 'Al Akkad, 23 Ave Mahmoud Al Aqqad · on vous appelle quand c\'est prêt', 'Gratuit')}
+      </div></section>
+      <section class="ck-sec"><h3><i>4</i>Paiement</h3><div class="opt-cards">
+        ${radio('pay', 'cod', 'Paiement à la livraison', 'Vous payez en espèces à la réception, après vérification du colis', ic('cash'))}
+        ${radio('pay', 'bank', 'Virement bancaire', 'RIB envoyé par WhatsApp après confirmation, expédition à réception', ic('store'))}
+      </div></section>
+    </form>
+    <aside class="ck-sum"><h3>Récapitulatif</h3>
+      ${items.slice(0, 4).map(({ p, q }) => `<div class="line"><img src="${img(p)}" alt=""><div><span class="nm">${esc(p.n)}</span><small class="muted">Qté ${q}</small></div><span class="pr">${money(p.p * q)}</span></div>`).join('')}
+      ${items.length > 4 ? `<p class="muted" style="padding-top:10px;font-size:.85rem">+ ${items.length - 4} autre${items.length > 5 ? 's' : ''} article${items.length > 5 ? 's' : ''}</p>` : ''}
+      <div class="sum-rows"><div><span>Sous-total</span><b>${money(sub)}</b></div><div><span>Livraison</span><b>${ship ? money(ship) : '<span class="stock">Gratuite</span>'}</b></div><div><span>Délai</span><b style="text-align:right">${eta()}</b></div></div>
+      <div class="sum-grand"><span class="muted">Total TTC</span><b>${money(total)}</b></div>
+      <button class="btn btn-red block" form="ck" type="submit">${ic('check')}Confirmer la commande</button>
+      <a class="btn btn-ghost block" style="margin-top:10px" target="_blank" rel="noopener" href="${wa('Bonjour ArtGaming, je souhaite commander :\n' + items.map((x) => `• ${x.q} × ${x.p.n} (${money(x.p.p)})`).join('\n') + `\nTotal : ${money(total)}\nVille : ${form.city}`)}">Commander via WhatsApp</a>
+      <div class="secure"><div>${ic('shield')}Produits 100% originaux, garantie constructeur</div><div>${ic('cash')}Aucun paiement en ligne requis</div><div>${ic('phone')}Confirmation par téléphone sous 2h (jours ouvrés)</div></div>
+    </aside></div>`;
+  }
+
+  function done(order) {
+    const d = new Date();
+    app.innerHTML = `<div class="done"><div class="done-ic">${ic('check')}</div>
+      <h1>Merci ${esc(order.name.split(' ')[0])}, commande reçue !</h1>
+      <span class="ord">Commande n° ${order.no}</span>
+      <p class="muted">Un conseiller ArtGaming vous appelle au <b style="color:#fff">${esc(order.phone)}</b> pour confirmer. Total à régler ${order.pay === 'cod' ? 'à la livraison' : 'par virement'} : <b style="color:#fff;white-space:nowrap">${money(order.total)}</b>.</p>
+      <ol class="timeline"><li class="now"><i>01</i><b>Commande reçue</b>${d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}</li><li><i>02</i><b>Appel de confirmation</b>Sous 2h ouvrées</li><li><i>03</i><b>${order.ship === 'pick' ? 'Prête au showroom' : 'Expédition'}</b>${order.ship === 'pick' ? 'Sous 24h' : 'Préparée et testée'}</li><li><i>04</i><b>${order.ship === 'pick' ? 'Retrait' : 'Livraison'}</b>${order.eta.replace(/^Livré |^Prêt en showroom /, '')}</li></ol>
+      <div class="row" style="justify-content:center"><a class="btn btn-wa" target="_blank" rel="noopener" href="${wa(`Bonjour ArtGaming, je viens de passer la commande n° ${order.no} (${money(order.total)}).`)}">Suivre sur WhatsApp</a><a class="btn btn-ghost" href="boutique.html">Continuer mes achats</a></div>
+      <p class="muted" style="margin-top:26px;font-size:.8rem">Prototype : aucune commande réelle n'est transmise.</p></div>`;
+    scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  app.addEventListener('input', (e) => { const n = e.target.name; if (n in form && e.target.type !== 'radio') { form[n] = e.target.value; e.target.closest('.field')?.classList.remove('bad'); store.set('ck', form); } });
+  app.addEventListener('change', (e) => {
+    const n = e.target.name; if (!(n in form)) return;
+    form[n] = e.target.value; store.set('ck', form); if (n === 'city') store.set('city', form.city);
+    if (['ship', 'pay', 'city'].includes(n)) render();
+  });
+  app.addEventListener('submit', (e) => {
+    e.preventDefault(); const f = e.target; let ok = true;
+    const bad = (n, cond) => { f[n].closest('.field').classList.toggle('bad', cond); if (cond && ok) { f[n].focus(); ok = false; } };
+    bad('name', form.name.trim().length < 3);
+    bad('phone', !/^(\+?212|0)[5-7]\d{8}$/.test(form.phone.replace(/[\s.-]/g, '')));
+    bad('addr', form.ship === 'home' && form.addr.trim().length < 5);
+    if (!ok) return;
+    const sub = cartTotal();
+    const order = { ...form, no: 'AG-' + String(Date.now()).slice(-6), total: sub + shipCost(sub), eta: eta() };
+    finished = true; clearCart(); done(order);
+  });
+  onChange(() => { if (!finished && $('#ck')) render(); else if (!cartItems().length && $('#ck')) empty(); });
+  render();
+})();
+</script>
+</body>
+</html>

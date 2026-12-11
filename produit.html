@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Produit · ArtGaming.ma</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#09090b">
+  <link rel="icon" href="img/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/pages.css">
+</head>
+<body data-page="product">
+<main class="wrap" id="pdp"></main>
+
+<script src="data/products.js"></script>
+<script src="assets/site.js"></script>
+<script>
+(() => {
+  const { P, byId, card, nodeOf, off, url, img, money, esc, ic, wa, WA_SVG, $, $$, addToCart, recent, store, railNav, reveal } = AGX;
+  const id = +new URLSearchParams(location.search).get('id');
+  const p = byId.get(id) || P.find((x) => x.s && x.img.length);
+  recent(p.id);
+  document.title = `${p.n} · ArtGaming.ma`;
+  const node = nodeOf(p), o = off(p);
+  const CITIES = ['Fès', 'Casablanca', 'Rabat', 'Marrakech', 'Tanger', 'Meknès', 'Agadir', 'Oujda', 'Kénitra', 'Tétouan', 'Salé', 'El Jadida', 'Nador', 'Béni Mellal', 'Autre ville'];
+  const eta = (c) => { const d = new Date(); d.setDate(d.getDate() + (c === 'Fès' ? 1 : 3)); if (d.getDay() === 0) d.setDate(d.getDate() + 1);
+    return d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }); };
+  const specs = p.sp.length ? p.sp : [['Marque', p.b || '—'], ['Catégorie', node ? node.name : '—'], ['Disponibilité', p.s ? 'En stock' : 'Sur commande'], ['Référence', `AG-${p.id}`]];
+  const imgs = p.img.length ? p.img : ['img/placeholder.svg'];
+  const waText = `Bonjour ArtGaming, je suis intéressé(e) par : ${p.n} (${money(p.p)}). Est-il disponible ?`;
+
+  $('#pdp').innerHTML = `
+  <nav class="crumbs"><a href="index.html">Accueil</a>${node && node.parent ? `<span><a href="boutique.html?cat=${node.parent.slug}">${node.parent.name}</a></span>` : ''}${node ? `<span><a href="boutique.html?cat=${node.slug}">${node.name}</a></span>` : ''}<span>${esc(p.n.slice(0, 48))}${p.n.length > 48 ? '…' : ''}</span></nav>
+  <section class="pdp">
+    <div class="gallery">
+      <div class="g-thumbs">${imgs.map((s, i) => `<button class="${i ? '' : 'on'}" data-g="${i}" aria-label="Image ${i + 1}"><img src="${s}" alt=""></button>`).join('')}</div>
+      <div class="g-main" id="gMain"><div class="badges">${o >= 1 ? `<span class="bdg">-${o}%</span>` : ''}${p.s ? '' : '<span class="bdg out">Sur commande</span>'}</div><img id="gImg" src="${imgs[0]}" alt="${esc(p.n)}"></div>
+    </div>
+    <div class="info">
+      <span class="pc-brand">${esc(p.b || (node ? node.name : ''))}</span>
+      <h1>${esc(p.n)}</h1>
+      <div class="meta"><span class="stock ${p.s ? '' : 'no'}">${p.s ? 'En stock, expédié sous 24h' : 'Sur commande, nous contacter'}</span><span>Réf. AG-${p.id}</span>${p.rc ? `<span>★ ${p.rt.toFixed(1)} (${p.rc} avis)</span>` : ''}</div>
+      <div class="price-box">
+        <div class="price-big">${money(p.p)}${p.r ? `<s>${money(p.r)}</s>` : ''}</div>
+        ${p.r ? `<span class="save">Vous économisez ${money(p.r - p.p)}</span>` : ''}
+        <div class="cod-line">${ic('cash')}<span>Paiement à la livraison · ${p.p >= AGX.FREE_SHIP ? '<b style="color:#fff">livraison gratuite</b>' : `livraison gratuite dès ${money(AGX.FREE_SHIP)}`}</span></div>
+      </div>
+      ${p.sd ? `<p class="sd">${esc(p.sd)}${p.sd.length >= 238 ? '…' : ''}</p>` : ''}
+      <div class="buy">
+        <span class="qty"><button id="qm" aria-label="Moins">${ic('minus')}</button><span id="qv">1</span><button id="qp" aria-label="Plus">${ic('plus')}</button></span>
+        ${p.s ? `<button class="btn btn-red" id="addMain" data-add="${p.id}" data-qty="1">${ic('cart')}Ajouter au panier</button>` : `<a class="btn btn-red" href="${wa(waText)}" target="_blank" rel="noopener">Commander sur demande</a>`}
+        <a class="btn btn-wa" href="${wa(waText)}" target="_blank" rel="noopener">${WA_SVG.replace('<svg', '<svg class="i" style="fill:#fff;stroke:none"')}Commander via WhatsApp</a>
+      </div>
+      <div class="est">${ic('truck')}Livraison à <select id="city" aria-label="Ville">${CITIES.map((c) => `<option>${c}</option>`).join('')}</select> estimée <b id="eta"></b></div>
+      <div class="perks">
+        <div>${ic('cash')}<div><b>Paiement à la livraison</b><span>Payez à la réception</span></div></div>
+        <div>${ic('shield')}<div><b>100% original</b><span>Garantie constructeur</span></div></div>
+        <div>${ic('box')}<div><b>Retours 14 jours</b><span>Produit non utilisé</span></div></div>
+        <div>${ic('store')}<div><b>Retrait à Fès</b><span>Gratuit au showroom</span></div></div>
+      </div>
+    </div>
+  </section>
+  <section class="ptabs">
+    <div class="tabs" id="ptabs"><button class="chip on" data-pt="0">Description</button><button class="chip" data-pt="1">Caractéristiques</button><button class="chip" data-pt="2">Livraison & retours</button></div>
+    <div class="ptab-body on desc">${p.d || `<p>${esc(p.sd)}</p>`}</div>
+    <div class="ptab-body"><table class="specs">${specs.map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}</table></div>
+    <div class="ptab-body desc"><h3>Livraison</h3><p>Livraison partout au Maroc. <strong>Gratuite dès 1 000 MAD</strong> d'achat. Fès : sous 24h. Autres villes : 48 à 72h ouvrées. Retrait gratuit au showroom de Fès.</p><h3>Paiement</h3><p>Paiement en espèces à la livraison : vous ne payez qu'à la réception du colis. Virement bancaire possible sur demande.</p><h3>Retours</h3><p>Vous disposez de <strong>14 jours</strong> après réception pour retourner un article dans son état et emballage d'origine. Les frais de retour sont à votre charge, sauf produit défectueux ou erreur de notre part.</p></div>
+  </section>
+  <section class="sec" style="padding-bottom:20px"><div class="sec-h"><div><span class="kicker">Vous aimerez aussi</span><h2>Produits similaires</h2></div><div class="rail-nav" data-rail="#rel"><button data-dir="-1" aria-label="Précédent">${ic('left')}</button><button data-dir="1" aria-label="Suivant">${ic('right')}</button></div></div><div class="rail" id="rel"></div></section>
+  <section class="sec" id="recentS" style="padding-top:40px"><div class="sec-h"><div><span class="kicker">Historique</span><h2>Récemment consultés</h2></div></div><div class="rail" id="recent"></div></section>
+  <div class="buybar" id="buybar"><span class="price">${money(p.p)}</span>${p.s ? `<button class="btn btn-red" data-add="${p.id}">${ic('cart')}Ajouter</button>` : ''}<a class="btn btn-wa" href="${wa(waText)}" target="_blank" rel="noopener" style="flex:0 0 auto;width:46px;padding:0">${WA_SVG.replace('<svg', '<svg class="i" style="fill:#fff;stroke:none"')}</a></div>`;
+
+  // gallery: thumbs + hover zoom
+  const gImg = $('#gImg'), gMain = $('#gMain');
+  $$('[data-g]').forEach((b) => b.addEventListener('click', () => { $$('[data-g]').forEach((x) => x.classList.toggle('on', x === b)); gImg.src = imgs[+b.dataset.g]; }));
+  gMain.addEventListener('mousemove', (e) => { const r = gMain.getBoundingClientRect(); gMain.style.setProperty('--zx', `${(e.clientX - r.left) / r.width * 100}%`); gMain.style.setProperty('--zy', `${(e.clientY - r.top) / r.height * 100}%`); });
+  gMain.addEventListener('click', () => gMain.classList.toggle('zoom')); gMain.addEventListener('mouseleave', () => gMain.classList.remove('zoom'));
+  // qty
+  let q = 1; const setQ = (v) => { q = Math.max(1, Math.min(10, v)); $('#qv').textContent = q; const a = $('#addMain'); if (a) a.dataset.qty = q; };
+  $('#qm').onclick = () => setQ(q - 1); $('#qp').onclick = () => setQ(q + 1);
+  // delivery estimate
+  const city = $('#city'); city.value = store.get('city', 'Fès');
+  const upd = () => { $('#eta').textContent = eta(city.value); store.set('city', city.value); }; city.onchange = upd; upd();
+  // tabs
+  $('#ptabs').addEventListener('click', (e) => { const b = e.target.closest('[data-pt]'); if (!b) return; $$('#ptabs .chip').forEach((x) => x.classList.toggle('on', x === b)); $$('.ptab-body').forEach((x, i) => x.classList.toggle('on', i === +b.dataset.pt)); });
+  // related & recent
+  const rel = P.filter((x) => x.id !== p.id && node && AGX.inNode(x, node.slug) && x.img.length).sort((a, b) => b.s - a.s || Math.abs(a.p - p.p) - Math.abs(b.p - p.p)).slice(0, 12);
+  $('#rel').innerHTML = rel.map(card).join('');
+  const rec = store.get('recent', []).filter((x) => x !== p.id).map((x) => byId.get(x)).filter(Boolean).slice(0, 8);
+  if (rec.length) $('#recent').innerHTML = rec.map(card).join(''); else $('#recentS').remove();
+  // sticky mobile bar once the main button scrolls away
+  const io = new IntersectionObserver(([e]) => $('#buybar').classList.toggle('on', !e.isIntersecting && e.boundingClientRect.top < 0));
+  io.observe($('.buy'));
+  railNav();
+})();
+</script>
+</body>
+</html>

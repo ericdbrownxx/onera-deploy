@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Boutique · ArtGaming.ma</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#09090b">
+  <link rel="icon" href="img/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/pages.css">
+</head>
+<body data-page="shop">
+<main class="wrap">
+  <nav class="crumbs" id="crumbs"></nav>
+  <header class="shop-head"><h1 id="title">Boutique</h1><p id="sub"></p></header>
+  <div class="shop">
+    <aside class="filters" id="filters" aria-label="Filtres">
+      <div class="f-head-m"><h3>Filtres</h3><button class="ic-btn" id="fClose" aria-label="Fermer"></button></div>
+      <div class="f-block"><h4>Catégories</h4><div class="f-cats" id="fCats"></div></div>
+      <div class="f-block"><h4>Prix (MAD)</h4>
+        <div class="f-price"><input id="fMin" type="number" inputmode="numeric" placeholder="Min" aria-label="Prix minimum"><span class="muted">–</span><input id="fMax" type="number" inputmode="numeric" placeholder="Max" aria-label="Prix maximum"></div>
+        <div class="f-presets" id="fPresets"></div>
+      </div>
+      <div class="f-block"><h4>Disponibilité</h4>
+        <label class="f-check"><input type="checkbox" id="fStock">En stock uniquement<span id="cStock"></span></label>
+        <label class="f-check"><input type="checkbox" id="fPromo">En promotion<span id="cPromo"></span></label>
+      </div>
+      <div class="f-block"><h4>Marques</h4><div id="fBrands"></div></div>
+    </aside>
+    <section>
+      <div class="toolbar">
+        <span class="count" id="count"></span>
+        <div class="row">
+          <button class="btn btn-ghost sm f-open" id="fOpen"></button>
+          <select class="sort" id="sort" aria-label="Trier">
+            <option value="rel">Pertinence</option><option value="pa">Prix croissant</option><option value="pd">Prix décroissant</option><option value="off">Meilleures remises</option><option value="new">Nouveautés</option>
+          </select>
+        </div>
+      </div>
+      <div class="active-f" id="activeF"></div>
+      <div class="grid-p" id="grid"></div>
+      <div class="pager" id="pager"></div>
+    </section>
+  </div>
+</main>
+
+<script src="data/products.js"></script>
+<script src="assets/site.js"></script>
+<script>
+(() => {
+  const { P, card, inNode, nodes, NAV, off, money, esc, norm, ic, search, $, $$, wish } = AGX;
+  const PER = 24;
+  const qs = new URLSearchParams(location.search);
+  const st = {
+    cat: qs.get('cat') || '', q: qs.get('q') || '', b: (qs.get('b') || '').split(',').filter(Boolean),
+    min: +qs.get('min') || 0, max: +qs.get('max') || 0, promo: qs.get('promo') === '1', stock: qs.get('stock') === '1',
+    fav: qs.get('fav') === '1', sort: qs.get('sort') || 'rel', n: PER, allBrands: false,
+  };
+  $('#fClose').innerHTML = ic('x'); $('#fOpen').innerHTML = ic('filter') + 'Filtres';
+
+  function base() { // products matching everything except brand/price (used for facet counts)
+    let r = P;
+    if (st.fav) r = r.filter((p) => AGX.wish.has(p.id));
+    if (st.cat) r = r.filter((p) => inNode(p, st.cat));
+    if (st.q) { const ids = new Set(search(st.q, 999).map((p) => p.id)); r = r.filter((p) => ids.has(p.id)); }
+    return r;
+  }
+  function apply(r) {
+    if (st.stock) r = r.filter((p) => p.s);
+    if (st.promo) r = r.filter((p) => off(p) >= 1);
+    if (st.b.length) r = r.filter((p) => st.b.includes(p.b));
+    if (st.min) r = r.filter((p) => p.p >= st.min);
+    if (st.max) r = r.filter((p) => p.p <= st.max);
+    const S = { pa: (a, b) => a.p - b.p, pd: (a, b) => b.p - a.p, off: (a, b) => off(b) - off(a), new: (a, b) => b.id - a.id,
+      rel: (a, b) => b.s - a.s || (b.img.length > 0) - (a.img.length > 0) || off(b) - off(a) || b.id - a.id };
+    return [...r].sort(S[st.sort] || S.rel);
+  }
+  function sync() {
+    const u = new URLSearchParams();
+    if (st.cat) u.set('cat', st.cat); if (st.q) u.set('q', st.q); if (st.b.length) u.set('b', st.b.join(','));
+    if (st.min) u.set('min', st.min); if (st.max) u.set('max', st.max); if (st.promo) u.set('promo', 1); if (st.stock) u.set('stock', 1);
+    if (st.fav) u.set('fav', 1); if (st.sort !== 'rel') u.set('sort', st.sort);
+    history.replaceState(null, '', '?' + u.toString());
+  }
+
+  function render(keepN) {
+    if (!keepN) st.n = PER;
+    const node = nodes.get(st.cat);
+    const title = st.fav ? 'Mes favoris' : st.q ? `Résultats pour « ${esc(st.q)} »` : node ? node.name : st.promo ? 'Promotions' : 'Toute la boutique';
+    $('#title').innerHTML = title; document.title = `${title.replace(/<[^>]+>/g, '')} · ArtGaming.ma`;
+    $('#sub').textContent = node && node.parent ? `${node.parent.name} · composants et équipements 100% originaux` : 'Livraison partout au Maroc · Paiement à la livraison';
+    $('#crumbs').innerHTML = `<a href="index.html">Accueil</a><span><a href="boutique.html">Boutique</a></span>${node && node.parent ? `<span><a href="boutique.html?cat=${node.parent.slug}">${node.parent.name}</a></span>` : ''}${node ? `<span>${node.name}</span>` : ''}`;
+
+    const b0 = base(); const res = apply(b0);
+    // categories (counts within search/fav scope)
+    const scope = st.q || st.fav ? b0 : P;
+    const cnt = (slug) => scope.filter((p) => inNode(p, slug)).length;
+    $('#fCats').innerHTML = `<a href="#" data-cat="" class="${st.cat ? '' : 'on'}">Tout<span>${scope.length}</span></a>` + NAV.map((n) => {
+      const open = st.cat === n.slug || n.children.some((c) => c.slug === st.cat);
+      return `<a href="#" data-cat="${n.slug}" class="${st.cat === n.slug ? 'on' : ''}">${n.name}<span>${cnt(n.slug)}</span></a>`
+        + (open && n.children.length ? `<div class="sub">${n.children.map((c) => `<a href="#" data-cat="${c.slug}" class="${st.cat === c.slug ? 'on' : ''}">${c.name}<span>${cnt(c.slug)}</span></a>`).join('')}</div>` : '');
+    }).join('');
+    // brands (counted on category scope)
+    const bc = {}; b0.forEach((p) => p.b && (bc[p.b] = (bc[p.b] || 0) + 1));
+    const brands = Object.entries(bc).sort((a, b) => b[1] - a[1]);
+    const shown = st.allBrands ? brands : brands.slice(0, 10);
+    $('#fBrands').innerHTML = shown.map(([b, n]) => `<label class="f-check"><input type="checkbox" data-brand="${esc(b)}" ${st.b.includes(b) ? 'checked' : ''}>${esc(b)}<span>${n}</span></label>`).join('')
+      + (brands.length > 10 ? `<button class="f-more" id="moreB">${st.allBrands ? 'Moins de marques' : `+ ${brands.length - 10} marques`}</button>` : '') || '<span class="muted" style="font-size:.85rem">Aucune marque</span>';
+    $('#cStock').textContent = b0.filter((p) => p.s).length; $('#cPromo').textContent = b0.filter((p) => off(p) >= 1).length;
+    $('#fStock').checked = st.stock; $('#fPromo').checked = st.promo;
+    $('#fMin').value = st.min || ''; $('#fMax').value = st.max || ''; $('#sort').value = st.sort;
+    const max = Math.max(...b0.map((p) => p.p), 0);
+    const steps = [500, 1000, 2500, 5000, 10000, 20000].filter((v) => v < max);
+    $('#fPresets').innerHTML = steps.slice(0, 5).map((v, i) => `<button data-range="${i ? steps[i - 1] : 0}-${v}">${i ? `${steps[i - 1] / 1000}k–` : '< '}${v >= 1000 ? v / 1000 + 'k' : v}</button>`).join('');
+
+    // active filter chips
+    const chips = [];
+    if (st.q) chips.push(['q', `« ${esc(st.q)} »`]);
+    st.b.forEach((b) => chips.push(['b:' + b, esc(b)]));
+    if (st.min || st.max) chips.push(['price', `${st.min || 0} – ${st.max || '∞'} MAD`]);
+    if (st.stock) chips.push(['stock', 'En stock']); if (st.promo) chips.push(['promo', 'En promotion']); if (st.fav) chips.push(['fav', 'Favoris']);
+    $('#activeF').innerHTML = chips.map(([k, l]) => `<button data-clear="${k}">${l}${ic('x')}</button>`).join('') + (chips.length > 1 ? '<button data-clear="all">Tout effacer</button>' : '');
+
+    $('#count').innerHTML = `<b>${res.length}</b> produit${res.length > 1 ? 's' : ''}`;
+    $('#grid').innerHTML = res.length ? res.slice(0, st.n).map(card).join('')
+      : `<div class="empty" style="grid-column:1/-1"><h3>Aucun produit trouvé</h3><p>Essayez d'élargir vos filtres ou contactez-nous sur WhatsApp : on trouve souvent le produit pour vous.</p><div class="row" style="justify-content:center;margin-top:18px"><button class="btn btn-ghost sm" data-clear="all">Effacer les filtres</button><a class="btn btn-wa sm" href="${AGX.wa('Bonjour, je cherche : ' + (st.q || ''))}" target="_blank" rel="noopener">Demander sur WhatsApp</a></div></div>`;
+    $('#pager').innerHTML = res.length > st.n ? `<span>${st.n} sur ${res.length} produits</span><i style="--p:${st.n / res.length * 100}%"></i><button class="btn btn-ghost" id="more">Afficher plus de produits</button>` : res.length > PER ? `<span>Vous avez tout vu · ${res.length} produits</span>` : '';
+    sync();
+  }
+
+  document.addEventListener('click', (e) => {
+    const c = e.target.closest('[data-cat]'); if (c) { e.preventDefault(); st.cat = c.dataset.cat; st.b = []; render(); scrollTo({ top: 0 }); closeF(); return; }
+    const cl = e.target.closest('[data-clear]');
+    if (cl) { const k = cl.dataset.clear;
+      if (k === 'all') Object.assign(st, { q: '', b: [], min: 0, max: 0, stock: false, promo: false, fav: false });
+      else if (k === 'q') { st.q = ''; $('#q').value = ''; } else if (k.startsWith('b:')) st.b = st.b.filter((x) => x !== k.slice(2));
+      else if (k === 'price') st.min = st.max = 0; else st[k] = false;
+      render(); return; }
+    const r = e.target.closest('[data-range]'); if (r) { [st.min, st.max] = r.dataset.range.split('-').map(Number); render(); return; }
+    if (e.target.id === 'more') { st.n += PER; render(true); return; }
+    if (e.target.id === 'moreB') { st.allBrands = !st.allBrands; render(true); return; }
+  });
+  $('#filters').addEventListener('change', (e) => {
+    const t = e.target;
+    if (t.dataset.brand) st.b = t.checked ? [...st.b, t.dataset.brand] : st.b.filter((x) => x !== t.dataset.brand);
+    if (t.id === 'fStock') st.stock = t.checked; if (t.id === 'fPromo') st.promo = t.checked;
+    if (t.id === 'fMin' || t.id === 'fMax') { st.min = +$('#fMin').value || 0; st.max = +$('#fMax').value || 0; }
+    render();
+  });
+  $('#sort').addEventListener('change', (e) => { st.sort = e.target.value; render(); });
+  // search box on this page filters in place
+  $('.search').addEventListener('submit', (e) => { e.preventDefault(); st.q = $('#q').value.trim(); st.cat = ''; $('#suggest').classList.remove('on'); render(); });
+  const scrim = $('#scrim');
+  const closeF = () => { $('#filters').classList.remove('on'); scrim.classList.remove('on'); document.body.style.overflow = ''; };
+  $('#fOpen').onclick = () => { $('#filters').classList.add('on'); scrim.classList.add('on'); };
+  $('#fClose').onclick = closeF; scrim.addEventListener('click', closeF);
+  AGX.onChange(() => st.fav && render(true));
+  render();
+})();
+</script>
+</body>
+</html>
