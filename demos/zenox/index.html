@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zenox Fitness Center · Push beyond your limits</title>
+  <meta name="description" content="Zenox Fitness Center: expert coaching, advanced training facilities and a community that pushes you further. Concept website by ONERA Studio.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0A1616">
+  <link rel="icon" href="img/logo-mark.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,800;1,800;1,900&family=Rajdhani:wght@500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,800;1,800;1,900&family=Rajdhani:wght@500;600;700&display=swap"></noscript>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="demo-bar">Concept website designed &amp; built by <a href="https://onerastudio.com/#work">ONERA Studio</a> · <span>classes and prices are examples</span></div>
+
+<header class="hdr" id="hdr">
+  <div class="wrap hdr-in">
+    <a href="#top" class="brand" aria-label="Zenox Fitness Center, home"><span class="lg lg-mark"></span><span class="brand-t"><span class="lg lg-type"></span><small>FITNESS CENTER</small></span></a>
+    <nav class="nav" id="nav"><a href="#programs">Programs</a><a href="#classes">Classes</a><a href="#plans">Membership</a><a href="#club">The club</a></nav>
+    <div class="hdr-act">
+      <a href="#trial" class="btn btn-lime sm">Free trial</a>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <img src="img/coach-3.webp" alt="Member training with a barbell at Zenox" class="hero-bg" fetchpriority="high">
+    <div class="wrap hero-in">
+      <p class="tag">Open 24/7 · Expert coaching · All levels welcome</p>
+      <h1>Push<br>beyond<br><span>your limits</span></h1>
+      <p class="lead">Expert coaches, advanced equipment and a community that pushes you further. Build strength, confidence and a healthier life, starting this week.</p>
+      <div class="row"><a href="#trial" class="btn btn-lime">Start your free trial</a><a href="#plans" class="btn btn-ghost">View memberships</a></div>
+      <div class="hero-stats">
+        <div><b>3,200+</b><span>active members</span></div>
+        <div><b>45</b><span>classes a week</span></div>
+        <div><b>18</b><span>certified coaches</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="band" aria-hidden="true"><div><span>Strength</span><span>Performance</span><span>Community</span><span>Innovation</span><span>Inclusivity</span><span>Strength</span><span>Performance</span><span>Community</span><span>Innovation</span><span>Inclusivity</span></div></div>
+
+  <section class="sec" id="programs">
+    <div class="wrap">
+      <div class="sec-head"><h2>Train <span>your way</span></h2><p>Whatever your goal and whatever your level, there's a program built for it, and a coach to keep you on track.</p></div>
+      <div class="progs">
+        <article><img src="img/bench.webp" alt="" loading="lazy"><div><small>01</small><h3>Strength &amp; conditioning</h3><p>Progressive barbell and functional training to build real-world strength.</p></div></article>
+        <article><img src="img/coach-2.webp" alt="" loading="lazy"><div><small>02</small><h3>HIIT &amp; fat burn</h3><p>45-minute high-intensity sessions that torch calories and build engine.</p></div></article>
+        <article><img src="img/cardio.webp" alt="" loading="lazy"><div><small>03</small><h3>Cardio zone</h3><p>Latest-generation treadmills, rowers and bikes with performance tracking.</p></div></article>
+        <article><img src="img/coach-1.webp" alt="" loading="lazy"><div><small>04</small><h3>Personal training</h3><p>One-to-one coaching with a plan built around your body and your goals.</p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec alt" id="classes">
+    <div class="wrap">
+      <div class="sec-head"><h2>Class <span>timetable</span></h2><p>Book your spot in seconds. Members get a reminder before every class.</p></div>
+      <div class="days" id="days" role="tablist"></div>
+      <ul class="classes" id="classList"></ul>
+    </div>
+  </section>
+
+  <section class="sec" id="plans">
+    <div class="wrap">
+      <div class="sec-head"><h2>Choose <span>your plan</span></h2>
+        <div class="toggle" id="billing"><button class="on" data-b="m">Monthly</button><button data-b="y">Annual <em>2 months free</em></button></div>
+      </div>
+      <div class="plans">
+        <article class="plan"><h3>Base</h3><p class="price"><b data-m="29" data-y="24">£29</b>/month</p><ul><li>24/7 gym floor access</li><li>Cardio &amp; strength zones</li><li>Locker rooms &amp; showers</li><li>Zenox app</li></ul><a href="#trial" class="btn btn-line wide">Choose Base</a></article>
+        <article class="plan hot"><span class="hot-tag">Most popular</span><h3>Performance</h3><p class="price"><b data-m="45" data-y="37">£45</b>/month</p><ul><li>Everything in Base</li><li>Unlimited group classes</li><li>Monthly body scan</li><li>1 PT session / month</li><li>10% off Zenox Nutrition</li></ul><a href="#trial" class="btn btn-lime wide">Choose Performance</a></article>
+        <article class="plan"><h3>Elite</h3><p class="price"><b data-m="79" data-y="66">£79</b>/month</p><ul><li>Everything in Performance</li><li>4 PT sessions / month</li><li>Personal nutrition plan</li><li>Recovery zone &amp; sauna</li><li>Bring a friend, free</li></ul><a href="#trial" class="btn btn-line wide">Choose Elite</a></article>
+      </div>
+      <p class="fine" id="fine">No joining fee. Cancel anytime with 30 days' notice.</p>
+    </div>
+  </section>
+
+  <section class="club" id="club">
+    <div class="club-grid">
+      <img src="img/wall.webp" alt="Zenox logo wall in the training area" loading="lazy">
+      <img src="img/reception.webp" alt="Zenox reception desk" loading="lazy">
+      <img src="img/lockers.webp" alt="Zenox locker room" loading="lazy">
+      <div class="club-copy">
+        <h2>More than<br><span>a gym</span></h2>
+        <p>A motivating, judgment-free club where members of every level, background and goal feel supported, connected and empowered together.</p>
+        <ul><li>Premium equipment, renewed every year</li><li>Recovery zone, sauna &amp; showers</li><li>Free parking, open 24/7</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="nutrition">
+    <div class="wrap nutri">
+      <div><h2>Zenox <span>Nutrition</span></h2><p>Fuel your training with our own range, available at reception and online. Members save 10%.</p>
+        <div class="row"><button class="btn btn-lime" data-toast="Whey Protein Isolate reserved at reception.">Whey Isolate · £39</button><button class="btn btn-ghost" data-toast="Pre-Workout reserved at reception.">Pre-Workout · £29</button></div></div>
+      <img src="img/supps.webp" alt="Zenox whey protein and pre-workout tubs" loading="lazy">
+    </div>
+  </section>
+
+  <section class="trial" id="trial">
+    <div class="wrap trial-in">
+      <div>
+        <h2>Your first week<br><span>is on us</span></h2>
+        <p>Seven days of full access, one free coaching session and a body scan. No card needed.</p>
+      </div>
+      <form class="form" id="trialForm">
+        <label>Full name<input required name="name" autocomplete="name" placeholder="Your name"></label>
+        <label>Phone<input required name="phone" type="tel" autocomplete="tel" placeholder="+44 7700 900123"></label>
+        <label>Main goal<select name="goal"><option>Build strength</option><option>Lose weight</option><option>Get fitter</option><option>Train for an event</option></select></label>
+        <button class="btn btn-dark wide">Claim my free week</button>
+        <p class="ok" id="trialOk" hidden>✓ You're booked! A coach will WhatsApp you within the hour to pick your start day.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="ftr">
+  <div class="wrap ftr-in">
+    <div><span class="lg lg-mark"></span><p>Helping people unlock their full potential through expert coaching, advanced facilities and a motivating environment.</p></div>
+    <div><h3>Club</h3><a href="#programs">Programs</a><a href="#classes">Classes</a><a href="#plans">Membership</a><a href="#nutrition">Nutrition</a></div>
+    <div><h3>Hours</h3><span>Gym floor: 24/7</span><span>Reception: 6:00–22:00</span><span>Classes: 6:30–21:00</span></div>
+    <div><h3>Visit</h3><span>12 Example Street</span><span>London, UK</span><a href="#trial">Book a tour</a></div>
+  </div>
+  <div class="wrap ftr-bot"><span>© 2026 Zenox Fitness Center</span><span>Website by <a href="https://onerastudio.com/">ONERA Studio</a></span></div>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

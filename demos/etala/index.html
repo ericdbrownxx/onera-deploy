@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Etlala Store · Modern, refined women's fashion</title>
+  <meta name="description" content="Etlala Store: modern, refined and accessible fashion pieces that bring elegance and presence into every wardrobe. Concept website by ONERA Studio.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#C05A86">
+  <link rel="icon" href="img/logo-mark.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Great+Vibes&family=Jost:wght@300;400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Great+Vibes&family=Jost:wght@300;400;500&display=swap"></noscript>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="demo-bar">Concept website designed &amp; built by <a href="https://onerastudio.com/#work">ONERA Studio</a> · <span>products and prices are examples</span></div>
+<div class="promo">Free delivery on orders over £60 · Free returns within 30 days</div>
+
+<header class="hdr" id="hdr">
+  <div class="wrap hdr-in">
+    <nav class="nav" id="nav">
+      <a href="#shop">New in</a><a href="#shop" data-jump="tailoring">Tailoring</a><a href="#shop" data-jump="dresses">Dresses</a><a href="#lookbook">Lookbook</a>
+    </nav>
+    <a href="#top" class="brand" aria-label="Etlala Store, home"><span class="lg lg-mark"></span><span class="lg lg-type"></span></a>
+    <div class="hdr-act">
+      <button class="icon-btn" id="wishBtn" aria-label="Wishlist"><svg viewBox="0 0 24 24"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3c0 6-8 11-8 11Z"/></svg><span class="count" id="wishCount">0</span></button>
+      <button class="icon-btn" id="cartOpen" aria-label="Open bag"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V7a3 3 0 0 1 6 0v1"/></svg><span class="count" id="cartCount">0</span></button>
+      <button class="icon-btn burger" id="burger" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-copy">
+      <span class="script">The new season</span>
+      <h1>Elegance<br>in every<br>wardrobe</h1>
+      <p>Modern, refined pieces that help you express your confidence and identity. Minimal by design, made to be worn every day.</p>
+      <div class="row"><a href="#shop" class="btn btn-rose">Shop new in</a><a href="#lookbook" class="btn btn-line">View lookbook</a></div>
+    </div>
+    <div class="hero-media">
+      <img src="img/blazer.webp" alt="Model wearing the Classic Pink Blazer" fetchpriority="high">
+      <a href="#shop" class="hero-tag" data-jump="tailoring"><small>Featured</small><b>Classic Pink Blazer</b><span>£49</span></a>
+    </div>
+  </section>
+
+  <section class="cats wrap">
+    <a href="#shop" data-jump="tailoring" class="cat"><img src="img/trousers.webp" alt="" loading="lazy"><span>Tailoring</span></a>
+    <a href="#shop" data-jump="dresses" class="cat"><img src="img/dress.webp" alt="" loading="lazy"><span>Dresses &amp; skirts</span></a>
+    <a href="#shop" data-jump="essentials" class="cat"><img src="img/cardigan.webp" alt="" loading="lazy"><span>Essentials</span></a>
+  </section>
+
+  <section class="sec" id="shop">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2><span class="script">Shop</span> New arrivals</h2>
+        <div class="tabs" id="tabs">
+          <button class="on" data-f="all">All</button><button data-f="tailoring">Tailoring</button><button data-f="dresses">Dresses &amp; skirts</button><button data-f="essentials">Essentials</button>
+        </div>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section class="look" id="lookbook">
+    <img src="img/hero.webp" alt="Etlala lookbook: tailored rose suit" loading="lazy">
+    <div class="look-copy">
+      <span class="script">Lookbook</span>
+      <h2>Power in<br>soft tones</h2>
+      <p>Sharp tailoring meets our signature rose. A suit that works from the boardroom to dinner.</p>
+      <a href="#shop" class="btn btn-white" data-jump="tailoring">Shop the look</a>
+    </div>
+  </section>
+
+  <section class="perks wrap">
+    <div><svg viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.5"/><circle cx="17" cy="17.5" r="1.5"/></svg><b>Free delivery</b><span>On orders over £60</span></div>
+    <div><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4"/></svg><b>Easy returns</b><span>30 days, no questions</span></div>
+    <div><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><b>Secure payment</b><span>Card, Apple Pay &amp; more</span></div>
+    <div><svg viewBox="0 0 24 24"><path d="M4 10h16v10H4zM3 7h18v3H3zM12 7v13M12 7s-1-4-4-4-2 4 4 4Zm0 0s1-4 4-4 2 4-4 4Z"/></svg><b>Gift wrapping</b><span>In our signature box</span></div>
+  </section>
+
+  <section class="sec story">
+    <div class="wrap story-in">
+      <div class="story-img"><img src="img/giftbox.webp" alt="Etlala signature pink gift box" loading="lazy"></div>
+      <div>
+        <span class="script">Our promise</span>
+        <h2>Modern creativity,<br>luxury simplicity</h2>
+        <p>We craft high-quality, minimal and fashion-forward pieces that reflect individuality and modern taste, with exceptional craftsmanship and a seamless experience from first click to unboxing.</p>
+        <ul class="vals"><li>Creative</li><li>Accurate</li><li>Inclusive</li><li>Bold</li><li>Reliable</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="insta">
+    <div class="wrap"><h2><span class="script">Follow</span> @etlala.store</h2></div>
+    <div class="insta-row">
+      <img src="img/tee.webp" alt="" loading="lazy"><img src="img/bag.webp" alt="" loading="lazy"><img src="img/tag.webp" alt="" loading="lazy"><img src="img/tote.webp" alt="" loading="lazy"><img src="img/skirt.webp" alt="" loading="lazy">
+    </div>
+  </section>
+
+  <section class="news">
+    <div class="wrap news-in">
+      <span class="lg lg-mark big"></span>
+      <h2>Join the Etlala list</h2>
+      <p>Be first to new drops and private sales. 10% off your first order.</p>
+      <form class="news-form" id="newsForm"><input type="email" required placeholder="Email address" aria-label="Email address"><button class="btn btn-rose">Sign up</button></form>
+    </div>
+  </section>
+</main>
+
+<footer class="ftr">
+  <div class="wrap ftr-in">
+    <div><span class="lg lg-type"></span><p>Modern, refined and accessible fashion pieces that empower you to express your confidence and identity.</p></div>
+    <div><h3>Shop</h3><a href="#shop">New in</a><a href="#shop">Tailoring</a><a href="#shop">Dresses</a><a href="#shop">Essentials</a></div>
+    <div><h3>Help</h3><a href="#top">Size guide</a><a href="#top">Delivery</a><a href="#top">Returns</a><a href="#top">Contact</a></div>
+    <div><h3>Follow</h3><a href="#top">Instagram</a><a href="#top">TikTok</a><a href="#top">Pinterest</a></div>
+  </div>
+  <div class="wrap ftr-bot"><span>© 2026 Etlala Store</span><span>Website by <a href="https://onerastudio.com/">ONERA Studio</a></span></div>
+</footer>
+
+<aside class="drawer" id="drawer" aria-hidden="true" inert aria-label="Your bag">
+  <div class="drawer-head"><h3>Your bag</h3><button class="icon-btn" id="cartClose" aria-label="Close bag"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="ship" id="ship"></div>
+  <ul class="lines" id="lines"></ul>
+  <div class="drawer-foot">
+    <div class="sub"><span>Subtotal</span><b id="subtotal">£0</b></div>
+    <button class="btn btn-rose wide" id="checkout">Checkout</button>
+    <p class="note">Secure payment · Free returns within 30 days</p>
+  </div>
+</aside>
+<div class="scrim" id="scrim"></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

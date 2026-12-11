@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arxion Logistics · Reliable, intelligent logistics</title>
+  <meta name="description" content="Arxion Logistics moves businesses forward: road freight, warehousing, last-mile and international shipping, with live tracking. Concept website by ONERA Studio.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#131313">
+  <link rel="icon" href="img/logo-mark.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800;6..12,900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800;6..12,900&display=swap"></noscript>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="demo-bar">Concept website designed &amp; built by <a href="https://onerastudio.com/#work">ONERA Studio</a> · <span>figures and tracking data are examples</span></div>
+
+<header class="hdr" id="hdr">
+  <div class="wrap hdr-in">
+    <a href="#top" class="brand" aria-label="Arxion Logistics, home"><span class="lg lg-mark"></span><span class="brand-t"><span class="lg lg-type"></span><small>LOGISTICS</small></span></a>
+    <nav class="nav" id="nav"><a href="#services">Services</a><a href="#track">Track</a><a href="#quote">Get a quote</a><a href="#about">About</a></nav>
+    <div class="hdr-act">
+      <a href="tel:+440000000000" class="hdr-phone">+44 20 0000 0000</a>
+      <a href="#quote" class="btn btn-red sm">Get a quote</a>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <img src="img/truck.webp" alt="Arxion Logistics articulated truck at a distribution centre" class="hero-bg" fetchpriority="high">
+    <div class="wrap hero-in">
+      <div class="hero-copy">
+        <p class="kicker"><i></i> End-to-end logistics partner</p>
+        <h1>Moving business<br><span>forward.</span></h1>
+        <p class="lead">We simplify complex supply chains, remove inefficiencies and make sure your goods move seamlessly from origin to destination: on time, every time.</p>
+        <div class="row"><a href="#quote" class="btn btn-red">Get an instant quote</a><a href="#services" class="btn btn-ghost">Our services</a></div>
+      </div>
+      <form class="track-card" id="track" autocomplete="off">
+        <h2>Track a shipment</h2>
+        <p>Enter your tracking number for real-time status.</p>
+        <div class="track-field">
+          <input id="trackInput" value="ARX-48271-UK" aria-label="Tracking number" placeholder="e.g. ARX-48271-UK">
+          <button class="btn btn-red" aria-label="Track">Track</button>
+        </div>
+        <div class="track-out" id="trackOut" hidden></div>
+        <small class="hint">Try ARX-48271-UK or ARX-10935-FR</small>
+      </form>
+    </div>
+  </section>
+
+  <section class="stats">
+    <div class="wrap stats-in">
+      <div><b data-count="12400">0</b><span>shipments every month</span></div>
+      <div><b data-count="98.7" data-dec="1" data-suf="%">0</b><span>on-time delivery rate</span></div>
+      <div><b data-count="42">0</b><span>countries served</span></div>
+      <div><b data-count="24" data-suf="/7">0</b><span>live support &amp; tracking</span></div>
+    </div>
+  </section>
+
+  <section class="sec" id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="kicker"><i></i> What we do</p><h2>Logistics, handled<br>end to end.</h2></div>
+        <p class="sec-lead">Transportation, warehousing and distribution, powered by technology, expertise and accountability, so you can scale efficiently and stay competitive.</p>
+      </div>
+      <div class="svc">
+        <article><img src="img/truck.webp" alt="" loading="lazy"><div><span>01</span><h3>Road freight</h3><p>Full and part loads across the UK and Europe, with dedicated or shared trailers.</p></div></article>
+        <article><img src="img/warehouse.webp" alt="" loading="lazy"><div><span>02</span><h3>Warehousing</h3><p>Secure storage, pick &amp; pack and inventory synced live with your store.</p></div></article>
+        <article><img src="img/van.webp" alt="" loading="lazy"><div><span>03</span><h3>Last-mile delivery</h3><p>Same-day and next-day delivery with live driver tracking for your customers.</p></div></article>
+        <article><img src="img/container.webp" alt="" loading="lazy"><div><span>04</span><h3>Ocean &amp; air freight</h3><p>FCL, LCL and air cargo with door-to-door handling and consolidation.</p></div></article>
+        <article><img src="img/parcel.webp" alt="" loading="lazy"><div><span>05</span><h3>Express parcels</h3><p>Time-critical parcels with guaranteed delivery windows and proof of delivery.</p></div></article>
+        <article><img src="img/cargo.webp" alt="" loading="lazy"><div><span>06</span><h3>Customs &amp; compliance</h3><p>Documentation, duties and clearance handled by our in-house brokers.</p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec dark" id="quote">
+    <div class="wrap quote-in">
+      <div>
+        <p class="kicker"><i></i> Instant estimate</p>
+        <h2>Price your shipment<br>in 10 seconds.</h2>
+        <p class="sec-lead">Get an indicative price and transit time now. A logistics specialist confirms your final quote within 2 working hours.</p>
+        <ul class="ticks"><li>No hidden fees, fuel surcharge included</li><li>Insurance up to £50,000 per load</li><li>Dedicated account manager</li></ul>
+      </div>
+      <form class="quote" id="quoteForm">
+        <div class="two">
+          <label>From<select id="qFrom"><option>London, UK</option><option>Manchester, UK</option><option>Paris, FR</option><option>Rotterdam, NL</option><option>Casablanca, MA</option></select></label>
+          <label>To<select id="qTo"><option>Paris, FR</option><option>London, UK</option><option>Berlin, DE</option><option>Madrid, ES</option><option>Casablanca, MA</option><option>Manchester, UK</option></select></label>
+        </div>
+        <div class="two">
+          <label>Weight (kg)<input id="qKg" type="number" min="1" value="850"></label>
+          <label>Pallets<input id="qPal" type="number" min="1" value="2"></label>
+        </div>
+        <fieldset class="modes" id="qMode">
+          <legend>Service</legend>
+          <label><input type="radio" name="mode" value="economy"><span><b>Economy</b>Groupage</span></label>
+          <label><input type="radio" name="mode" value="standard" checked><span><b>Standard</b>Dedicated</span></label>
+          <label><input type="radio" name="mode" value="express"><span><b>Express</b>Priority</span></label>
+        </fieldset>
+        <div class="estimate">
+          <div><small>Estimated price</small><b id="qPrice">£0</b></div>
+          <div><small>Transit time</small><b id="qDays">0 days</b></div>
+        </div>
+        <button class="btn btn-red wide">Request formal quote</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="sec" id="about">
+    <div class="wrap about">
+      <div class="about-img"><img src="img/team.webp" alt="Arxion warehouse team member" loading="lazy"><div class="about-badge"><b>15+</b><span>years moving<br>goods worldwide</span></div></div>
+      <div>
+        <p class="kicker"><i></i> Why Arxion</p>
+        <h2>A partner you can<br>rely on.</h2>
+        <p class="sec-lead">To become a globally trusted logistics partner, recognised for precision, innovation and operational excellence. That's the standard we hold ourselves to on every load.</p>
+        <div class="vals">
+          <div><h3>Reliability</h3><p>We honour our commitments and deliver consistently, with transparent operations.</p></div>
+          <div><h3>Efficiency</h3><p>Streamlined processes and optimised routes for faster, smarter logistics.</p></div>
+          <div><h3>Collaboration</h3><p>We work closely with clients and partners for seamless supply chains.</p></div>
+          <div><h3>Forward-thinking</h3><p>Continuous innovation to stay ahead of evolving global trade.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="fleet">
+    <img src="img/van-front.webp" alt="" loading="lazy"><img src="img/hq.webp" alt="" loading="lazy"><img src="img/container.webp" alt="" loading="lazy"><img src="img/reception.webp" alt="" loading="lazy">
+  </section>
+
+  <section class="sec">
+    <div class="wrap quotes">
+      <blockquote><p>“Arxion took over our UK–EU distribution and our late deliveries dropped to almost zero within the first quarter.”</p><cite><b>Operations Director</b> · Online homeware retailer</cite></blockquote>
+      <blockquote><p>“Live tracking and one point of contact. Our customers stopped calling us to ask where their orders are.”</p><cite><b>Founder</b> · D2C beauty brand</cite></blockquote>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap cta-in">
+      <h2>Ready to move faster?</h2>
+      <p>Talk to a logistics specialist today. We'll map your supply chain and show you where we can save time and cost.</p>
+      <div class="row"><a href="#quote" class="btn btn-white">Get a quote</a><a href="mailto:hello@example.com" class="btn btn-ghost">Email our team</a></div>
+    </div>
+  </section>
+</main>
+
+<footer class="ftr">
+  <div class="wrap ftr-in">
+    <div><span class="lg lg-full"></span><p>End-to-end logistics solutions powered by technology, expertise and accountability.</p></div>
+    <div><h3>Services</h3><a href="#services">Road freight</a><a href="#services">Warehousing</a><a href="#services">Last-mile</a><a href="#services">Ocean &amp; air</a></div>
+    <div><h3>Company</h3><a href="#about">About</a><a href="#about">Careers</a><a href="#about">Sustainability</a><a href="#track">Track</a></div>
+    <div><h3>Contact</h3><a href="#quote">hello@arxion-logistics.com</a><a href="#quote">+44 20 0000 0000</a><a href="#quote">Mon–Sun, 24/7</a></div>
+  </div>
+  <div class="wrap ftr-bot"><span>© 2026 Arxion Logistics</span><span>Website by <a href="https://onerastudio.com/">ONERA Studio</a></span></div>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
