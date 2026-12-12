@@ -69,7 +69,7 @@
     'Compare doing it alone with ONERA': 'Comparer : seul ou avec ONERA',
     // Work: 02 Websites
     'Click to scroll it yourself': 'Cliquez pour faire défiler',
-    'Scroll each site right here, switch to the phone view, or try what it does: fill a bag, track a parcel, book a class.': 'Faites défiler chaque site ici même, passez en vue mobile ou testez ce qu’il fait : remplir un panier, suivre un colis, réserver un cours.',
+    'Websites and online stores built to sell: fast on any phone, easy to update, and set up with everything behind them so they work from day one.': 'Des sites et boutiques en ligne pensés pour vendre : rapides sur mobile, faciles à mettre à jour, et livrés avec tout ce qu’il faut pour fonctionner dès le premier jour.',
     '4 websites · pick one to explore': '4 sites · choisissez-en un',
     'Website projects': 'Projets de sites web',
     'Taakit Cosmetics · demo website': 'Taakit Cosmetics · site de démonstration',
@@ -141,9 +141,8 @@
     'Visitor analytics': 'Statistiques de visite',
     'Forms to email & WhatsApp': 'Formulaires vers e-mail & WhatsApp',
     'Fast on mobile': 'Rapide sur mobile',
-    'Demo websites use example products, prices and shipments. Concept projects are self-initiated studio work.': 'Les sites de démonstration utilisent des produits, prix et envois d’exemple. Les projets « concept » sont des travaux d’initiative du studio.',
     // Work: brand identity stage
-    'Pick a brand: logo, colours, type and real-world mockups, then open its full guidelines or the website we built on it.': 'Choisissez une marque : logo, couleurs, typographie et mises en situation, puis ouvrez sa charte complète ou le site que nous avons construit dessus.',
+    'A brand that looks established from day one: logo, colours, type and full guidelines your team can use on every package, post and shop sign.': 'Une marque qui inspire confiance dès le premier jour : logo, couleurs, typographie et une charte complète, prête pour chaque emballage, publication et enseigne.',
     'Brand identity projects': 'Projets d’identité de marque',
     'Brand identity': 'Identité de marque',
     'Concept': 'Concept',
@@ -173,7 +172,6 @@
     'Precision': 'Précision', 'Reliability': 'Fiabilité', 'Efficiency': 'Efficacité', 'Collaboration': 'Collaboration', 'Forward-thinking': 'Vision d’avenir',
     'Creative': 'Créative', 'Accurate': 'Précise', 'Inclusive': 'Inclusive', 'Bold': 'Audacieuse', 'Reliable': 'Fiable',
     'Strength': 'Force', 'Performance': 'Performance', 'Community': 'Communauté',
-    'Concept projects are self-initiated studio work, not commissioned clients. Demo websites use example products and prices.': 'Les projets « concept » sont des travaux d’initiative du studio, pas des commandes clients. Les sites de démonstration utilisent des produits et prix d’exemple.',
     // "Why ONERA" illustrations (notification mockups)
     'You, wearing every hat.': 'Vous, sur tous les fronts.',
     'You make the product. We run the rest.': 'Vous faites le produit. On gère le reste.',
@@ -229,6 +227,7 @@
     '02 · Workflow automation': '02 · Automatisation',
     'Now be the customer.': 'Maintenant, soyez le client.',
     'Place a pretend order and watch five jobs get done. Nobody lifts a finger.': 'Passez une fausse commande et regardez cinq tâches se faire. Sans que personne ne lève le petit doigt.',
+    'Start here': 'Commencez ici',
     'You buy something': 'Vous achetez',
     'Type of business': 'Type d’entreprise',
     'Store': 'Boutique',
