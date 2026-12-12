@@ -837,9 +837,9 @@
       remember(l);
       if (l !== lang) apply(l);
     }));
-    // first visit: follow the browser language (French for most Moroccan visitors)
-    const start = saved() || ((navigator.language || '').toLowerCase().startsWith('fr') ? 'fr' : 'en');
-    if (start === 'fr') apply('fr');
+    // French by default; English only if the visitor picked it
+    if (saved() !== 'en') apply('fr');
+    document.documentElement.classList.remove('i18n-wait');
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
