@@ -12,8 +12,8 @@
   const API = location.hostname === 'localhost' ? 'http://localhost:5630/' : (window.ONERA_SITE || {}).noraEndpoint;
   const WS = 'wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContentConstrained?access_token=';
   const LIMIT = 180; // seconds (the server's pass also expires soon after)
-  const SILENCE = 20000; // hang up after this long with nobody talking
-  // Cloudflare Turnstile: an invisible check that the caller is a person (a box shows only if in doubt)
+  const RING = 1200; // shortest ring before she picks up (about one double ring), so it still feels like a call
+  // Cloudflare Turnstile (off while turnstileSiteKey is empty): an invisible check that the caller is a person
   const HUMAN_KEY = location.hostname === 'localhost' ? '' : (window.ONERA_SITE || {}).turnstileSiteKey;
   let tsLoad = null, tsBox = null, tsId = null;
   const loadHuman = () => tsLoad || (tsLoad = new Promise((ok, no) => {
@@ -212,7 +212,7 @@
   /* ---------- the call ---------- */
   async function start() {
     if (call) return;
-    const c = call = { sources: new Set(), next: 0, muted: false, level: 0, pend: [], said: false, line: '' };
+    const c = call = { sources: new Set(), next: 0, muted: false, level: 0, pend: [], early: [], said: false, line: '' };
     lastId = null;
     after.hidden = true;
     mode('ringing');
@@ -264,7 +264,8 @@
   }
 
   function pickUp(c) {
-    if (call !== c) return;
+    if (call !== c || c.t0) return;
+    clearTimeout(c.pickT);
     c.t0 = Date.now();
     stopRing(c);
     mode('live');
@@ -277,7 +278,7 @@
       if (e.data.rms > 0.02 && !c.sources.size) c.lastVoice = Date.now();
       tx(c, { realtimeInput: { audio: { data: b64(e.data.pcm), mimeType: `audio/pcm;rate=${c.in.sampleRate}` } } });
     };
-    tx(c, { realtimeInput: { text: '[The visitor just connected. Say your full opening line now.]' } });
+    for (const d of c.early.splice(0)) play(c, d);
     c.timer = setInterval(() => {
       const s = (Date.now() - c.t0) / 1000;
       $('nrClock').textContent = fmt(s);
@@ -287,12 +288,23 @@
   }
 
   function receive(c, m) {
-    if (m.setupComplete) setTimeout(() => pickUp(c), Math.max(0, 1900 - (Date.now() - c.rang)));
+    // ask for her hello while it still rings; she picks up when it arrives (or after 3.5 s at most)
+    if (m.setupComplete) {
+      tx(c, { realtimeInput: { text: '[The visitor just connected. Say your full opening line now.]' } });
+      c.pickT = setTimeout(() => pickUp(c), 3500);
+    }
     const s = m.serverContent;
     if (s) {
       if (s.interrupted) { hush(c); c.line = ''; c.hang = c.grace = 0; }
       for (const p of (s.modelTurn && s.modelTurn.parts) || []) {
-        if (p.inlineData) { c.said = true; c.lastVoice = 0; play(c, p.inlineData.data); }
+        if (!p.inlineData) continue;
+        c.said = true;
+        c.lastVoice = 0;
+        if (c.t0) play(c, p.inlineData.data);
+        else {
+          c.early.push(p.inlineData.data);
+          if (c.early.length === 1) { clearTimeout(c.pickT); c.pickT = setTimeout(() => pickUp(c), Math.max(0, RING - (Date.now() - c.rang))); }
+        }
       }
       if (s.outputTranscription && s.outputTranscription.text) {
         c.line += s.outputTranscription.text;
@@ -391,9 +403,6 @@
     const you = !talking && !c.muted && since < 450;
     const turn = talking ? 'nora' : you ? 'you' : '';
     if (stage.dataset.turn !== turn) stage.dataset.turn = turn;
-    // nobody has said anything for a while: end the call (it keeps costs down)
-    if (talking || you || !c.activeAt) c.activeAt = now;
-    else if (now - c.activeAt > SILENCE) { stop('Call ended after 20 seconds of silence'); return; }
     state(talking ? 'Nora is talking' : c.muted ? 'You are muted' : !you && since < 5000 ? 'Thinking…' : 'Listening');
     let d = null, sum = 0;
     if (talking) {
@@ -432,7 +441,6 @@
     if (mail) { note('email', mail[0]); c.typedEmail = true; }
     hush(c);
     c.lastVoice = Date.now();
-    c.activeAt = Date.now();
     tx(c, { realtimeInput: { text: v } });
     $('nrText').value = '';
     typing(false);

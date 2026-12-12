@@ -1,5 +1,7 @@
 /* ==========================================================================
    "Be the customer" (#flow): a pretend order that plays a whole workflow.
+   While it waits for the visitor, it looks alive: names type themselves into
+   the field, the queued jobs glow in turn, the customer's chat shows "typing".
    Nothing is sent anywhere. Text is written here in English and French
    (T(en, fr)), because it is built from the visitor's own name.
    ========================================================================== */
@@ -12,7 +14,7 @@
   const T = (e, f) => (fr() ? f : e);
   const dh = root.dataset.cur === 'DH';
   const price = (dhs, pounds) => (dh ? `${dhs} DH` : `£${pounds}`);
-  const name = () => $('flName').value.replace(/[^\p{L}' -]/gu, '').trim().slice(0, 24) || 'Alex';
+  const name = () => $('flName').value.replace(/[^\p{L}' -]/gu, '').trim().slice(0, 24) || shown || 'Alex';
   const icon = (id) => `<svg aria-hidden="true"><use href="#i-${id}"/></svg>`;
 
   // each job: icon, title, detail, then what it makes appear
@@ -51,7 +53,8 @@
   const review = () => ['star', T('Review requested', 'Avis demandé'), T('Scheduled for later', 'Programmé pour plus tard'),
     { gap: T('3 days later', '3 jours plus tard'), in: (n) => T(`How was it, ${n}? Tap a star.`, `Alors ${n}, c’était comment ? Touchez une étoile.`), stars: true }];
 
-  let biz = 'store', cfg, run = 0;
+  let biz = 'store', cfg, run = 0, shown = '';
+  const NAMES = ['Sara', 'Yassine', 'Emma', 'Omar', 'Lina', 'Adam'];
 
   /* ---------- drawing ---------- */
   function bubble(text, out) {
@@ -84,6 +87,17 @@
     a.querySelector('p > span').textContent = text;
     a.classList.add('is-on');
   }
+  function beam(id) {
+    const b = $(id);
+    b.classList.remove('is-go');
+    void b.offsetWidth;
+    b.classList.add('is-go');
+  }
+  const status = (text, done, total) => {
+    $('flStatus').textContent = text;
+    $('flCount').textContent = `${done}/${total}`;
+    $('flProg').style.width = `${(done / total) * 100}%`;
+  };
   function reset() {
     run++;
     root.dataset.state = 'idle';
@@ -98,15 +112,35 @@
     $('flLogo').textContent = cfg.logo;
     $('flShop').textContent = cfg.shop;
     $('flSub').textContent = T('online', 'en ligne');
-    $('flSteps').innerHTML = cfg.jobs.map(([i, t, d]) => `<li><i>${icon(i)}</i><p><b>${t}</b><span>${d}</span></p><time></time></li>`).join('');
-    $('flChat').replaceChildren();
-    const hint = document.createElement('p');
-    hint.className = 'fl-empty';
-    hint.textContent = T('Your messages will appear here', 'Vos messages arriveront ici');
-    $('flChat').append(hint);
+    $('flSteps').innerHTML = cfg.jobs.map(([i, t, d], k) => `<li style="--i:${k}"><i>${icon(i)}</i><p><b>${t}</b><span>${d}</span></p><span class="fl-st">${icon('check')}<time>${T('Queued', 'En attente')}</time></span></li>`).join('');
+    status(T('Waiting for your order…', 'En attente de votre commande…'), 0, cfg.jobs.length);
+    const empty = document.createElement('div');
+    empty.className = 'fl-empty';
+    empty.innerHTML = `<p>${T('Messages to the customer land here.', 'Les messages au client arrivent ici.')}</p><div class="fl-dots" aria-hidden="true"><i></i><i></i><i></i></div>`;
+    $('flChat').replaceChildren(empty);
     $('flAlert').classList.remove('is-on');
     $('flEnd').hidden = true;
   }
+
+  /* ---------- while waiting: names type themselves into the field ---------- */
+  let seen = false, typer = 0;
+  const input = $('flName');
+  async function typeNames() {
+    const me = ++typer;
+    for (let k = 0; ; k = (k + 1) % NAMES.length) {
+      const nm = NAMES[k];
+      for (let i = 1; i <= nm.length; i++) { if (!idle(me)) return; input.placeholder = nm.slice(0, i); await wait(110); }
+      shown = nm;
+      await wait(1600);
+      for (let i = nm.length - 1; i >= 0; i--) { if (!idle(me)) return; input.placeholder = nm.slice(0, i); await wait(55); }
+      await wait(350);
+    }
+  }
+  const idle = (me) => me === typer && seen && root.dataset.state === 'idle' && !input.value && document.activeElement !== input;
+  const restType = () => { typer++; input.placeholder = shown || 'Alex'; if (seen && !calm) wait(900).then(() => { if (seen && !input.value && document.activeElement !== input) typeNames(); }); };
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; restType(); }, { threshold: 0.2 }).observe(root);
+  input.addEventListener('focus', restType);
+  input.addEventListener('blur', restType);
 
   /* ---------- the run ---------- */
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -118,22 +152,34 @@
     $('flBuy').disabled = true;
     if (innerWidth < 1024) $('flSteps').scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
     $('flChat').replaceChildren();
-    const lis = [...$('flSteps').children];
-    for (let i = 0; i < lis.length; i++) {
+    beam('flBeam1');
+    const lis = [...$('flSteps').children], total = lis.length;
+    status(T('Order received', 'Commande reçue'), 0, total);
+    await wait(calm ? 0 : 450);
+    for (let i = 0; i < total; i++) {
+      if (me !== run) return;
       const fx = cfg.jobs[i][3] || {};
       lis[i].classList.add('is-now');
-      await wait(calm ? 300 : 1050);
+      lis[i].querySelector('time').textContent = T('Working…', 'En cours…');
+      status(cfg.jobs[i][1] + '…', i, total);
+      await wait(calm ? 300 : 800);
       if (me !== run) return;
       lis[i].classList.replace('is-now', 'is-done');
       lis[i].querySelector('time').textContent = `${num(secs())} s`;
+      status(cfg.jobs[i][1], i + 1, total);
+      if (fx.in || fx.own || fx.stars) beam('flBeam2');
+      await wait(calm ? 0 : 250);
+      if (me !== run) return;
       if (fx.gap) gap(fx.gap);
       if (fx.in) bubble(fx.in(n));
       if (fx.own) alert(...fx.own(n, cfg.price));
       if (fx.stars) stars(n, me);
-      await wait(calm ? 0 : 350);
-      if (me !== run) return;
+      await wait(calm ? 0 : 150);
     }
-    $('flEnd').querySelector('.fl-score').textContent = T(`5 jobs. 0 people. ${secs()} seconds.`, `5 tâches. 0 personne. ${num(secs())} secondes.`);
+    if (me !== run) return;
+    status(T('All done. Nobody lifted a finger.', 'Terminé. Personne n’a levé le petit doigt.'), total, total);
+    $('flScore').innerHTML = [[total, T('jobs done', 'tâches faites')], [0, T('people needed', 'personne requise')], [num(secs()), T('seconds', 'secondes')]]
+      .map(([v, l]) => `<p><b>${v}</b><span>${l}</span></p>`).join('');
     $('flEnd').hidden = false;
     root.dataset.state = 'done';
     $('flBuy').disabled = false;
