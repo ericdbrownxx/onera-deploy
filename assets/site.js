@@ -290,5 +290,5 @@ window.AGX = { P, byId, NAV, nodes, inNode, nodeOf, count, off, url, img, money,
   addToCart, setQty, toggleWish, clearCart, recent, cartItems, cartTotal, cartCount, onChange: (f) => listeners.push(f),
   get wish() { return wish; }, get cart() { return cart; }, store, search, toast, reveal, railNav, $, $$ };
 // demo shopping assistant (loads after the engine so it can use window.AGX)
-{ const sc = document.createElement('script'); sc.src = 'assets/chat.js'; document.body.appendChild(sc); }
+{ const sc = document.createElement('script'); sc.src = 'assets/chat.js?v=c3cb87bc'; document.body.appendChild(sc); }
 })();

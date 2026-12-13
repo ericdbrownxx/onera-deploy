@@ -118,7 +118,7 @@ function pickProducts(c) {
   if (b.max !== Infinity && pool.some((p) => p.p > b.max)) return { items: pool.filter((p) => p.p > b.max).sort((x, y) => (y.s - x.s) || x.p - y.p).slice(0, 3), none: true };
   return { items: pool.sort((x, y) => y.p - x.p).slice(0, 3), under: true };
 }
-function loadCompat() { return window.COMPAT ? Promise.resolve() : new Promise((res) => { const s = document.createElement('script'); s.src = 'assets/compat.js'; s.onload = res; s.onerror = res; document.head.appendChild(s); }); }
+function loadCompat() { return window.COMPAT ? Promise.resolve() : new Promise((res) => { const s = document.createElement('script'); s.src = 'assets/compat.js?v=87ea1d2e'; s.onload = res; s.onerror = res; document.head.appendChild(s); }); }
 function buildWithin(c) {
   for (const k of [1, .94, .88, .82, .76, .7]) { const b = buildAt(c, k); if (b && b.total <= c.budget.max * 1.02) return b; }
   return null;
