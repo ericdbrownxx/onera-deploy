@@ -246,7 +246,7 @@ function initSearch() {
 
 /* ---------- toast, panels, reveal ---------- */
 let tt;
-function toast(html) { const t = $('#toast'); t.innerHTML = html; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 3000); }
+function toast(html) { const t = $('#toast'); t.innerHTML = html; const h = document.querySelector('.hdr'); if (h) document.documentElement.style.setProperty('--hdr-h', Math.max(0, h.getBoundingClientRect().bottom) + 'px'); t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 3000); }
 function panel(el, on) {
   ['#drawerM', '#cartD'].forEach((s) => $(s) && $(s) !== el && $(s).classList.remove('on'));
   if (el) el.classList.toggle('on', on); $('#scrim').classList.toggle('on', !!on);

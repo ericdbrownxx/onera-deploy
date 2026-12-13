@@ -266,6 +266,12 @@ function setOpen(on) {
   if (on) { tease.hidden = true; SS.set('tease', 1); if (!st.msgs.length) greet(); else draw(); setTimeout(() => innerWidth > 760 && $('#aiQ').focus(), 250); }
 }
 fab.addEventListener('click', () => setOpen(!st.open));
+// phones: the button steps aside while a page's main buttons pass through the bottom of the screen
+if ('IntersectionObserver' in window) {
+  const near = new Set();
+  const io = new IntersectionObserver((es) => { es.forEach((e) => (e.isIntersecting ? near.add(e.target) : near.delete(e.target))); document.body.classList.toggle('ai-aside', near.size > 0 && innerWidth <= 760); }, { rootMargin: '-68% 0px -56px 0px' });
+  document.querySelectorAll('.buy, .btn-wa, .btn-red, #toWa').forEach((el) => { if (!el.closest('.buybar, .ai-panel')) io.observe(el); });
+}
 $('#aiClose').addEventListener('click', () => setOpen(false));
 $('#aiReset').addEventListener('click', () => { st.msgs = []; st.ctx = {}; save(); greet(); });
 tease.addEventListener('click', (e) => { tease.hidden = true; SS.set('tease', 1); if (!e.target.closest('.ai-tx')) setOpen(true); });

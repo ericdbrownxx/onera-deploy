@@ -264,11 +264,12 @@ svg.i { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-widt
 .wa-float:hover { transform: scale(1.06); }
 .wa-float svg { width: 28px; height: 28px; fill: #fff; }
 
-.toast { position: fixed; left: 50%; bottom: 26px; z-index: 120; display: flex; align-items: center; gap: 12px; background: #fff; color: #09090b; padding: 10px 12px 10px 10px; border-radius: 14px; box-shadow: 0 24px 50px -12px rgba(0, 0, 0, .6); transform: translate(-50%, 24px); opacity: 0; visibility: hidden; transition: .35s cubic-bezier(.2, .8, .2, 1); max-width: calc(100% - 28px); font-size: .9rem; font-weight: 500; }
-.toast.on { transform: translate(-50%, 0); opacity: 1; visibility: visible; }
-.toast img { width: 44px; height: 44px; object-fit: contain; border-radius: 8px; background: var(--well); }
+.toast { position: fixed; left: 0; right: 0; margin: 0 auto; width: max-content; bottom: 26px; z-index: 120; display: flex; align-items: center; gap: 12px; background: #fff; color: #09090b; padding: 10px 12px 10px 10px; border-radius: 14px; box-shadow: 0 24px 50px -12px rgba(0, 0, 0, .6); transform: translateY(24px); opacity: 0; visibility: hidden; transition: .35s cubic-bezier(.2, .8, .2, 1); max-width: calc(100% - 28px); font-size: .9rem; font-weight: 500; }
+.toast.on { transform: none; opacity: 1; visibility: visible; }
+.toast span { white-space: nowrap; }
+.toast img { flex: none; width: 44px; height: 44px; object-fit: contain; border-radius: 8px; background: var(--well); }
 .toast a { color: var(--red); font-weight: 700; white-space: nowrap; margin-left: 6px; }
-@media (max-width: 760px) { .toast { bottom: 80px; } }
+@media (max-width: 760px) { .toast { bottom: auto; top: calc(var(--hdr-h, 128px) + 10px); transform: translateY(-16px); } .toast.on { transform: none; } }
 
 .crumbs { display: flex; flex-wrap: wrap; gap: 8px; font-size: .82rem; color: var(--dim); padding: 22px 0; }
 .crumbs a:hover { color: #fff; } .crumbs span::before { content: '/'; margin-right: 8px; opacity: .5; }
@@ -353,9 +354,11 @@ body.ai-open .wa-float { opacity: 0; pointer-events: none; }
 .ai-foot { margin: 0; padding: 0 12px 10px; text-align: center; font-size: .68rem; color: var(--dim); }
 @media (max-width: 760px) {
   .ai-fab { right: 16px; bottom: 80px; width: 54px; height: 54px; }
-  body[data-page="product"] .ai-fab, body[data-page="builder"] .ai-fab { bottom: 148px; }
+  body:has(.buybar.on) .ai-fab { bottom: 148px; }
   .ai-tease { right: 80px; bottom: 86px; }
-  body[data-page="product"] .ai-tease, body[data-page="builder"] .ai-tease { bottom: 154px; }
+  body:has(.buybar.on) .ai-tease { bottom: 154px; }
+  .ai-fab, .ai-tease { transition: transform .25s, opacity .25s, bottom .3s; }
+  body.ai-aside .ai-fab, body:has(.toast.on) .ai-fab, body.ai-aside .ai-tease, body:has(.toast.on) .ai-tease { opacity: 0; transform: scale(.6); pointer-events: none; }
   .ai-panel { inset: 0; width: auto; height: auto; border-radius: 0; z-index: 110; transform: translateY(30px); }
   .ai-fab.on { opacity: 0; pointer-events: none; }
   body.ai-lock { overflow: hidden; }
